@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f2" />
+    <title>PG Life — Abhishek Sharma</title>
+    <link rel="stylesheet" href="pg-life.css" />
+  </head>
+  <body>
+    <header class="pg-header">
+      <a class="pg-brand" href="pg-life.html">PG<span>LIFE</span><small>Find your next stay</small></a>
+      <nav><a href="../index.html#work">Portfolio</a><a href="https://github.com/abhi221718/PG-Life" target="_blank" rel="noopener noreferrer">Source code ↗</a></nav>
+    </header>
+
+    <main>
+      <section class="pg-hero">
+        <div class="hero-copy">
+          <p class="pg-eyebrow">A HOME AWAY FROM HOME</p>
+          <h1>Find a place<br />to <em>feel at home.</em></h1>
+          <p class="hero-description">Discover paying guest stays that fit your city, your budget and the way you live.</p>
+          <form class="city-search" id="city-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="city-input" type="search" placeholder="Search a city, e.g. Mumbai" aria-label="Search a city" />
+            <button type="submit">Find a PG <span>→</span></button>
+          </form>
+          <div class="hero-cities">
+            <span>Popular:</span>
+            <button type="button" data-city="Mumbai">Mumbai</button>
+            <button type="button" data-city="Delhi">Delhi</button>
+            <button type="button" data-city="Bangalore">Bangalore</button>
+            <button type="button" data-city="Hyderabad">Hyderabad</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-sun"></div><div class="art-building building-one"></div><div class="art-building building-two"></div>
+          <div class="art-window window-one"></div><div class="art-window window-two"></div><div class="art-plant"></div>
+          <div class="art-note"><span>YOUR NEXT<br />CHAPTER</span><b>↗</b></div>
+        </div>
+      </section>
+
+      <section class="stays-section" id="stays">
+        <div class="section-heading">
+          <div><p class="pg-eyebrow">A FEW GOOD PLACES</p><h2><span id="city-heading">Mumbai</span> stays</h2></div>
+          <label class="sort-control">Sort by
+            <select id="sort-select" aria-label="Sort properties">
+              <option value="recommended">Recommended</option>
+              <option value="high">Rent: high to low</option>
+              <option value="low">Rent: low to high</option>
+              <option value="rating">Top rated</option>
+            </select>
+          </label>
+        </div>
+        <div class="filter-row">
+          <span>Filter:</span>
+          <button type="button" class="filter-chip active" data-gender="all">All stays</button>
+          <button type="button" class="filter-chip" data-gender="unisex">Unisex</button>
+          <button type="button" class="filter-chip" data-gender="male">Male</button>
+          <button type="button" class="filter-chip" data-gender="female">Female</button>
+          <span class="result-count" id="result-count"></span>
+        </div>
+        <div class="property-grid" id="property-grid" aria-live="polite"></div>
+        <p class="demo-note">Project preview with sample listings. Booking and account services are not connected in this demo.</p>
+      </section>
+    </main>
+
+    <footer class="pg-footer"><a href="../index.html#work">← Back to portfolio</a><span>PG LIFE · BUILT BY ABHISHEK SHARMA</span><a href="https://github.com/abhi221718/PG-Life" target="_blank" rel="noopener noreferrer">View repository ↗</a></footer>
+
+    <dialog class="property-dialog" id="property-dialog">
+      <button class="dialog-close" id="dialog-close" aria-label="Close details">×</button>
+      <div id="dialog-content"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="pg-life.js"></script>
+  </body>
+</html>

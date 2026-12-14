@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#06070a" />
+    <meta name="description" content="Abhishek Sharma — designer and developer building polished digital experiences." />
+    <title>Abhishek Sharma — Designer & Developer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <section class="intro" id="intro" aria-label="Welcome">
+      <div class="intro-meta">
+        <span>Portfolio / 2026</span>
+        <span>Designer & Developer</span>
+      </div>
+      <a class="intro-social" href="https://www.instagram.com/abhi_vishwakarma7800/" target="_blank" rel="noopener noreferrer" aria-label="Visit Instagram profile @abhi_vishwakarma7800">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <span>@ABHI_VISHWAKARMA7800</span>
+      </a>
+      <button class="intro-title" type="button" aria-label="Hello, enter portfolio">
+        Hello<span>.</span>
+      </button>
+      <div class="intro-glow" aria-hidden="true"></div>
+      <button class="intro-next" type="button" aria-label="Enter portfolio">
+        <span>Enter</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6"></path>
+        </svg>
+      </button>
+    </section>
+
+    <section class="story" id="story" aria-label="Portfolio introduction">
+      <div class="story-progress" aria-label="Story progress">
+        <span class="active"></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="story-top">
+        <span>01 / 05</span>
+      </div>
+
+      <article class="story-slide story-profile active" data-title="Profile">
+        <button class="profile-card" type="button" aria-label="Open my information">
+          <span class="profile-portrait" aria-hidden="true">
+            <img src="assets/abhishek-sharma.png" alt="" />
+          </span>
+          <span class="profile-caption">
+            <small>Designer / Developer</small>
+            <strong>ABHISHEK<br />SHARMA</strong>
+          </span>
+          <span class="profile-arrow">↗</span>
+        </button>
+      </article>
+
+      <article class="story-slide story-about" data-title="About">
+        <div class="story-label">About me</div>
+        <h2>I design ideas.<br />I develop <span>reality.</span></h2>
+        <p>I completed a Diploma in Computer Science and learned web development, Java, Python and WordPress. I built PG Life during the diploma. Currently, I am pursuing B.Tech in AIML and building projects like the AI Resume Analyzer.</p>
+        <button class="story-next" type="button">What I build <span>→</span></button>
+      </article>
+
+      <article class="story-slide story-build" data-title="We Build">
+        <div class="story-label">We build</div>
+        <h2>Digital products<br />built to <span>grow.</span></h2>
+        <button class="story-next build-next" type="button">View my builds <span>→</span></button>
+      </article>
+
+      <article class="story-slide story-builds" data-title="Builds">
+        <div class="story-label">Selected builds</div>
+        <div class="build-list" aria-live="polite">
+          <button class="build-name active" type="button" data-index="0"><span>01</span>AI Resume</button>
+          <button class="build-name" type="button" data-index="1"><span>02</span>PG Life</button>
+          <button class="build-name" type="button" data-index="2"><span>03</span>Clock</button>
+        </div>
+        <div class="build-detail">
+          <span>01 / 03</span>
+          <p>AI-powered resume analysis and job matching using NLP.</p>
+        </div>
+        <button class="story-next roadmap-next" type="button">View roadmap <span>→</span></button>
+      </article>
+
+      <article class="story-slide story-roadmap" data-title="Roadmap">
+        <div class="story-label">The process</div>
+        <h2>Idea to <span>impact.</span></h2>
+        <div class="roadmap">
+          <button type="button" aria-pressed="true"><b>01</b><strong>Discover</strong><p>Goals, audience and direction.</p></button>
+          <button type="button" aria-pressed="false"><b>02</b><strong>Design</strong><p>Structure, identity and interface.</p></button>
+          <button type="button" aria-pressed="false"><b>03</b><strong>Develop</strong><p>Build, test and refine.</p></button>
+          <button type="button" aria-pressed="false"><b>04</b><strong>Grow</strong><p>Launch and keep improving.</p></button>
+        </div>
+        <button class="story-next story-open-home" type="button">Explore portfolio <span>→</span></button>
+      </article>
+    </section>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Abhishek Sharma home">AS<span>.</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#music">Music</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="mailto:sharmaabhishek52272@gmail.com">Let's talk <span>↗</span></a>
+    </nav>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-kicker reveal">
+          <span class="status-dot"></span>
+          Available for select projects
+        </div>
+        <h1 id="hero-title" class="reveal">
+          I build digital
+          <span>experiences<span class="orange-dot">.</span></span>
+        </h1>
+        <div class="hero-bottom reveal">
+          <p>Designer & developer crafting brands, websites and apps that
+            <button class="looks-button" type="button" aria-label="See how the work comes to life">
+              <span class="looks-label">look good</span>
+              <span class="works-label">actually work</span>
+            </button>
+          </p>
+          <a class="circle-link" href="#work" aria-label="Explore my work">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M6 13l6 6 6-6" />
+            </svg>
+          </a>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit-ring"></div>
+          <div class="orbit-core"></div>
+        </div>
+      </section>
+
+      <section class="marquee" aria-label="Services">
+        <div class="marquee-track">
+          <span>Websites</span><i></i><span>Web Apps</span><i></i><span>Mobile Apps</span><i></i><span>Creative Development</span><i></i>
+          <span>Websites</span><i></i><span>Web Apps</span><i></i><span>Mobile Apps</span><i></i><span>Creative Development</span><i></i>
+        </div>
+      </section>
+
+      <section class="work section" id="work" aria-labelledby="work-title">
+        <header class="section-header">
+          <p>Selected work <sup>03</sup></p>
+          <h2 id="work-title">Made with purpose.</h2>
+        </header>
+
+        <div class="project-grid">
+          <article class="project project-large">
+            <a class="project-link" href="https://abhi221718.github.io/my-Profile-/RESUME/frontend/dist/" target="_blank" rel="noopener noreferrer" aria-label="View AI Resume Analyzer project">
+              <div class="project-media resume-media">
+                <div class="resume-browser">
+                  <div class="resume-bar"><span></span><span></span><span></span><b>SkillMatch</b></div>
+                  <div class="resume-layout">
+                    <div class="resume-panel">
+                      <small>AI RESUME ANALYZER</small>
+                      <strong>Find your<br /><span>perfect role.</span></strong>
+                      <div class="resume-upload">Upload resume <b>↗</b></div>
+                    </div>
+                    <div class="resume-score">
+                      <span>Match score</span>
+                      <b>92<small>%</small></b>
+                      <div class="score-ring"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-meta">
+                <div><h3>AI Resume Analyzer</h3><p>NLP · React · Job Matching</p></div>
+                <span>2026</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="project">
+            <a class="project-link" href="projects/pg-life.html" aria-label="Open PG Life demo">
+              <div class="project-media pglife-media">
+                <div class="pg-window">
+                  <div class="pg-nav"><b>PG<span>LIFE</span></b><small>Find your next stay</small><span class="pg-avatar">AS</span></div>
+                  <div class="pg-heading"><small>FIND A HOME AWAY FROM HOME</small><strong>Book a PG.<br /><em>Feel at home.</em></strong></div>
+                  <div class="pg-cities"><span>Delhi</span><span>Mumbai</span><span>Bangalore</span></div>
+                </div>
+              </div>
+              <div class="project-meta">
+                <div><h3>PG Life</h3><p>PG Accommodation · HTML · CSS</p></div>
+                <span>GitHub ↗</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="project">
+            <a class="project-link" href="projects/clock.html" aria-label="Open live Clock project">
+              <div class="project-media clock-media">
+                <div class="clock-face">
+                  <span class="clock-mark mark-12"></span><span class="clock-mark mark-3"></span>
+                  <span class="clock-mark mark-6"></span><span class="clock-mark mark-9"></span>
+                  <span class="clock-hand hour-hand"></span><span class="clock-hand minute-hand"></span>
+                  <span class="clock-pin"></span>
+                </div>
+                <div class="clock-digital">10:<span>42</span><small>PM</small></div>
+              </div>
+              <div class="project-meta">
+                <div><h3>Clock</h3><p>Interactive Clock · HTML · CSS · JavaScript</p></div>
+                <span>GitHub ↗</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section class="about section" id="about" aria-labelledby="about-title">
+        <div class="about-label">About me</div>
+        <div class="about-content">
+          <h2 id="about-title">I turn ambitious ideas into <em>memorable</em> digital products.</h2>
+          <div class="about-details">
+            <div class="about-copy">
+              <p>I’m Abhishek Sharma, a web developer and digital product builder.</p>
+              <p>I completed a Diploma in Computer Science, where I learned web development, Java, Python and WordPress. My diploma project was <strong>PG Life</strong>.</p>
+              <p>Currently, I’m pursuing B.Tech in Artificial Intelligence & Machine Learning. My latest project is an <strong>AI Resume Analyzer</strong> that uses NLP for resume analysis and job matching.</p>
+            </div>
+            <div class="education-tags" aria-label="Education and skills">
+              <span>Diploma · Computer Science</span>
+              <span>Web Development</span>
+              <span>Java · Python · WordPress</span>
+              <span>B.Tech · AIML</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="achievements section" id="achievements" aria-labelledby="achievements-title">
+        <header class="section-header">
+          <p>Beyond the screen</p>
+          <h2 id="achievements-title">A win worth keeping.</h2>
+        </header>
+        <article class="achievement-card">
+          <div class="medal-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 56">
+              <path d="M12 3h10l5 23H14L12 3Zm14 0h10l-2 23H21l5-23Z" />
+              <circle cx="24" cy="38" r="13" />
+              <path d="m24 29 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2-4.5-4.4 6.2-.9L24 29Z" />
+            </svg>
+          </div>
+          <div class="achievement-copy">
+            <p>SPORTS · DIPLOMA IN COMPUTER SCIENCE</p>
+            <h3>Gold Medal</h3>
+            <span>Won in sports during my Diploma in Computer Science.</span>
+          </div>
+          <span class="achievement-year">A PROUD MOMENT</span>
+        </article>
+      </section>
+
+      <section class="music section" id="music" aria-labelledby="music-title">
+        <header class="section-header">
+          <div>
+            <p>Off the clock · My soundtrack <sup id="song-count">00</sup></p>
+            <h2 id="music-title">Songs on repeat.</h2>
+          </div>
+          <p class="music-note">A little space for the songs I listen to.</p>
+        </header>
+        <form class="song-form" id="song-form">
+          <label>
+            <span>Song title</span>
+            <input id="song-title" name="title" type="text" maxlength="80" placeholder="Add a song you love" />
+          </label>
+          <label>
+            <span>Artist</span>
+            <input id="song-artist" name="artist" type="text" maxlength="80" placeholder="Artist name (optional)" />
+          </label>
+          <label class="song-link-field">
+            <span>Listen link <small>optional</small></span>
+            <input id="song-url" name="url" type="url" placeholder="Audio, YouTube, or Spotify URL" />
+          </label>
+          <label class="song-file-field">
+            <span>Upload audio <small>optional · saved on this device</small></span>
+            <input id="song-file" name="file" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac,.opus" />
+          </label>
+          <button type="submit"><span>＋</span> Add song</button>
+        </form>
+        <p class="offline-note" id="offline-note">Uploaded audio is stored in this browser and can play without a network connection.</p>
+        <p class="song-status" id="song-status" aria-live="polite"></p>
+        <ol class="song-list" id="song-list" aria-label="My song list"></ol>
+        <div class="song-empty" id="song-empty">
+          <span>♪</span>
+          <p>Your playlist starts here.<br />Add the songs you listen to.</p>
+        </div>
+      </section>
+
+      <section class="contact section" id="contact" aria-labelledby="contact-title">
+        <p>Have a project in mind?</p>
+        <h2 id="contact-title">Let's make it <span>real.</span></h2>
+        <button class="contact-button" type="button" aria-haspopup="dialog" aria-controls="conversation-slide">
+          <span>Start a conversation</span>
+          <b>↗</b>
+        </button>
+        <a class="contact-email" href="mailto:sharmaabhishek52272@gmail.com">sharmaabhishek52272@gmail.com</a>
+      </section>
+    </main>
+
+    <dialog class="conversation-slide" id="conversation-slide" aria-labelledby="conversation-title">
+      <button class="conversation-close" type="button" aria-label="Close contact slide">×</button>
+      <p>THE NEXT STEP</p>
+      <h2 id="conversation-title">Let's talk about<br /><span>your idea.</span></h2>
+      <p class="conversation-copy">Tell me what you're building, and let's make it real.</p>
+      <a class="conversation-email" href="mailto:sharmaabhishek52272@gmail.com">Email Abhishek <span>↗</span></a>
+    </dialog>
+
+    <aside class="ai-chat" aria-label="Portfolio AI assistant">
+      <button class="ai-chat-toggle" id="ai-chat-toggle" type="button" aria-expanded="false" aria-controls="ai-chat-panel">
+        <span aria-hidden="true">✦</span> Ask Abhi AI
+      </button>
+      <section class="ai-chat-panel" id="ai-chat-panel" aria-label="Chat with Abhi AI" hidden>
+        <header class="ai-chat-header">
+          <div><span class="ai-chat-status" aria-hidden="true"></span><strong>Abhi AI</strong><small>Portfolio assistant</small></div>
+          <button class="ai-chat-close" id="ai-chat-close" type="button" aria-label="Close assistant">×</button>
+        </header>
+        <div class="ai-chat-messages" id="ai-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+          <p class="ai-chat-message assistant">Hi! Ask me about Abhishek's work, projects, or skills. I can also suggest ideas.</p>
+        </div>
+        <div class="ai-chat-suggestions" id="ai-chat-suggestions" aria-label="Suggested questions">
+          <button type="button" data-chat-question="What projects has Abhishek built?">Projects</button>
+          <button type="button" data-chat-question="What skills does Abhishek have?">Skills</button>
+          <button type="button" data-chat-question="Suggest a project idea for an AIML student.">Project idea</button>
+        </div>
+        <form class="ai-chat-form" id="ai-chat-form">
+          <label class="sr-only" for="ai-chat-input">Your question</label>
+          <input id="ai-chat-input" name="question" type="text" maxlength="1200" autocomplete="off" placeholder="Ask a question…" required />
+          <button id="ai-chat-send" type="submit" aria-label="Send question">↗</button>
+        </form>
+        <p class="ai-chat-note">AI replies may be inaccurate. Your chat isn't saved.</p>
+      </section>
+    </aside>
+
+    <footer>
+      <a class="brand footer-brand" href="#top">AS<span>.</span></a>
+      <p>© 2026 Abhishek Sharma. All rights reserved.</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/abhi_vishwakarma7800/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @abhi_vishwakarma7800">Instagram</a>
+        <a href="https://www.linkedin.com/in/abhishek-sharma-498688347?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">LinkedIn</a>
+        <a href="#" aria-label="GitHub">GitHub</a>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

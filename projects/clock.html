@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10120f" />
+    <title>Clock — Abhishek Sharma</title>
+    <link rel="stylesheet" href="clock.css" />
+  </head>
+  <body>
+    <main class="clock-page">
+      <header class="clock-nav">
+        <a class="back-link" href="../index.html#work"><span>←</span> Portfolio</a>
+        <a class="source-link" href="https://github.com/abhi221718/Clock" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
+      </header>
+      <section class="clock-content">
+        <div class="clock-intro">
+          <p class="eyebrow"><span></span> LIVE PROJECT / 01</p>
+          <h1>A little<br />time, <em>well spent.</em></h1>
+          <p class="description">A live clock project. The hands follow your device's local time, second by second.</p>
+        </div>
+        <div class="clock-stage">
+          <div class="dial" role="img" aria-label="Analog clock showing local time">
+            <span class="hour-mark at-12"></span><span class="hour-mark at-3"></span>
+            <span class="hour-mark at-6"></span><span class="hour-mark at-9"></span>
+            <span class="hand hour-hand" id="hour-hand"></span>
+            <span class="hand minute-hand" id="minute-hand"></span>
+            <span class="hand second-hand" id="second-hand"></span>
+            <span class="center-pin"></span>
+            <span class="dial-signature">AS<span>.</span></span>
+          </div>
+          <div class="time-display">
+            <time id="digital-time">--:--:--</time>
+            <span id="date-display">Loading local time…</span>
+          </div>
+          <div class="clock-controls">
+            <button type="button" class="format-toggle" id="format-toggle" aria-pressed="false">24-hour</button>
+            <span class="local-status"><i></i> Your local time</span>
+          </div>
+        </div>
+      </section>
+      <footer class="clock-footer"><span>DESIGNED & BUILT BY ABHISHEK SHARMA</span><span>HTML · CSS · JAVASCRIPT</span></footer>
+    </main>
+    <script src="clock.js"></script>
+  </body>
+</html>
