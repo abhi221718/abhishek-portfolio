@@ -1,4 +1,4 @@
-const CACHE_NAME = "abhishek-portfolio-v9";
+const CACHE_NAME = "abhishek-portfolio-v10";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -39,15 +39,30 @@ self.addEventListener("fetch", (event) => {
   const requestUrl = new URL(request.url);
   if (request.method !== "GET" || requestUrl.origin !== self.location.origin) return;
 
-  event.respondWith(
-    caches.match(request).then((cachedResponse) => {
-      if (cachedResponse) return cachedResponse;
-      return fetch(request).catch((error) => {
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const networkFirst = request.mode === "navigate" || request.destination === "script" || request.destination === "style";
+
+    if (networkFirst) {
+      try {
+        const response = await fetch(request);
+        if (response.ok) await cache.put(request, response.clone());
+        return response;
+      } catch (error) {
+        const cachedResponse = await cache.match(request);
+        if (cachedResponse) return cachedResponse;
         if (request.mode === "navigate") {
-          return caches.match(new URL("./index.html", self.registration.scope));
+          const cachedHome = await cache.match(new URL("./index.html", self.registration.scope));
+          if (cachedHome) return cachedHome;
         }
         throw error;
-      });
-    })
-  );
+      }
+    }
+
+    const cachedResponse = await cache.match(request);
+    if (cachedResponse) return cachedResponse;
+    const response = await fetch(request);
+    if (response.ok) await cache.put(request, response.clone());
+    return response;
+  })());
 });
