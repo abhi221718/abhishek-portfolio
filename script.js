@@ -507,7 +507,7 @@ const sendChatQuestion = async (value) => {
       body: JSON.stringify({ message: question, history: aiChatHistory.slice(-10) })
     });
     const result = await response.json().catch(() => ({}));
-    if (response.status === 404) {
+    if (response.status === 404 || response.status === 405) {
       throw new Error("AI chat needs a Node backend, which GitHub Pages doesn't run. The assistant will be available after the backend and API key are hosted.");
     }
     if (!response.ok) throw new Error(result.error || "The assistant couldn't reply. Please try again.");
