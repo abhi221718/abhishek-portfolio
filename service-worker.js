@@ -1,4 +1,4 @@
-const CACHE_NAME = "abhishek-portfolio-v11";
+const CACHE_NAME = "abhishek-portfolio-v12";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -45,7 +45,7 @@ self.addEventListener("fetch", (event) => {
 
     if (networkFirst) {
       try {
-        const response = await fetch(request);
+        const response = await fetch(new Request(request, { cache: "reload" }));
         if (response.ok) await cache.put(request, response.clone());
         return response;
       } catch (error) {
