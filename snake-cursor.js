@@ -1,7 +1,8 @@
 (() => {
   const finePointer = window.matchMedia("(pointer: fine)").matches;
+  const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!finePointer || reducedMotion) return;
+  const autonomous = !finePointer || reducedMotion;
 
   const canvas = document.createElement("canvas");
   canvas.className = "snake-cursor-canvas";
@@ -21,16 +22,23 @@
   let height = 0;
   let pixelRatio = 1;
   let clickTime = -Infinity;
+  let lastDrawTime = 0;
+  const minimumFrame = coarsePointer && !reducedMotion ? 1000 / 30 : 0;
 
   document.body.append(canvas);
 
   function resize() {
-    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    pixelRatio = Math.min(window.devicePixelRatio || 1, coarsePointer ? 1.5 : 2);
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    if (autonomous && reducedMotion && initialized) {
+      target.x = width * .5;
+      target.y = height * .52;
+      initializeBody();
+    }
     requestDraw();
   }
 
@@ -38,8 +46,28 @@
     if (!frame) frame = window.requestAnimationFrame(draw);
   }
 
+  function initializeBody() {
+    points.forEach((point, index) => {
+      const distance = 18 + spacing * index;
+      point.x = target.x - Math.cos(angle) * distance;
+      point.y = target.y - Math.sin(angle) * distance;
+    });
+    initialized = true;
+  }
+
+  function moveAutonomousTarget(now) {
+    const time = now * .00032;
+    const nextX = width * (.5 + .3 * Math.sin(time));
+    const nextY = height * (.52 + .22 * Math.sin(time * .83 + 1.2));
+    const dx = nextX - target.x;
+    const dy = nextY - target.y;
+    if (Math.hypot(dx, dy) > 1) angle = Math.atan2(dy, dx);
+    target.x = nextX;
+    target.y = nextY;
+  }
+
   function followPointer(event) {
-    if (event.pointerType === "touch") return;
+    if (autonomous || event.pointerType === "touch") return;
     const pointerTarget = event.target instanceof Element ? event.target : null;
     const dx = event.clientX - target.x;
     const dy = event.clientY - target.y;
@@ -55,14 +83,7 @@
     );
     root.classList.add("snake-cursor-enabled");
 
-    if (!initialized) {
-      points.forEach((point, index) => {
-        const distance = 18 + spacing * index;
-        point.x = target.x - Math.cos(angle) * distance;
-        point.y = target.y - Math.sin(angle) * distance;
-      });
-      initialized = true;
-    }
+    if (!initialized) initializeBody();
 
     requestDraw();
   }
@@ -84,31 +105,42 @@
     context.beginPath();
     context.translate(centerX, centerY);
     context.rotate(angle);
-    const headGradient = context.createRadialGradient(-9, -11, 1, 0, 0, 30);
-    headGradient.addColorStop(0, "#fff1d9");
-    headGradient.addColorStop(.3, "#ffd0a1");
-    headGradient.addColorStop(.66, "#f39a98");
-    headGradient.addColorStop(1, "#bd4f73");
+    context.scale(.7, .7);
+    const headGradient = context.createLinearGradient(-23, -18, 24, 20);
+    headGradient.addColorStop(0, "#fff0d6");
+    headGradient.addColorStop(.28, "#ffc5a0");
+    headGradient.addColorStop(.62, "#f18e92");
+    headGradient.addColorStop(1, "#b84470");
     context.shadowColor = "rgba(255, 120, 151, .48)";
     context.shadowBlur = 16;
-    context.ellipse(-1, 0, 27, 22, 0, 0, Math.PI * 2);
+    context.moveTo(-27, 0);
+    context.bezierCurveTo(-24, -14, -12, -22, 1, -21);
+    context.bezierCurveTo(13, -20, 22, -13, 30, -5);
+    context.quadraticCurveTo(35, 0, 30, 5);
+    context.bezierCurveTo(22, 13, 13, 20, 1, 21);
+    context.bezierCurveTo(-12, 22, -24, 14, -27, 0);
+    context.closePath();
     context.fillStyle = headGradient;
     context.fill();
-    context.lineWidth = 1.4;
-    context.strokeStyle = "rgba(255, 225, 203, .9)";
+    context.lineWidth = 1.5;
+    context.strokeStyle = "rgba(255, 231, 210, .9)";
     context.stroke();
 
-    const snoutGradient = context.createRadialGradient(12, -6, 1, 16, 1, 17);
-    snoutGradient.addColorStop(0, "#ffe8c8");
-    snoutGradient.addColorStop(.55, "#ffc2a0");
-    snoutGradient.addColorStop(1, "#e67b87");
+    const snoutGradient = context.createRadialGradient(17, -4, 1, 19, 1, 17);
+    snoutGradient.addColorStop(0, "#fff0d5");
+    snoutGradient.addColorStop(.58, "#ffc3a0");
+    snoutGradient.addColorStop(1, "#e47788");
     context.beginPath();
-    context.ellipse(14, 1, 15, 12, 0, 0, Math.PI * 2);
+    context.ellipse(18, 1, 14, 9.5, 0, 0, Math.PI * 2);
     context.fillStyle = snoutGradient;
     context.fill();
-    context.strokeStyle = "rgba(255, 225, 205, .54)";
-    context.lineWidth = .8;
+    context.strokeStyle = "rgba(255, 229, 208, .72)";
+    context.lineWidth = .9;
     context.stroke();
+    context.beginPath();
+    context.ellipse(1, -11, 16, 5, -.12, Math.PI * 1.05, Math.PI * 1.95);
+    context.fillStyle = "rgba(255, 242, 222, .32)";
+    context.fill();
 
     for (const [spotX, spotY, radius] of [
       [-17, -11, 3.1], [-9, -16, 2.5], [-5, -12, 1.8], [-17, 0, 2]
@@ -130,51 +162,77 @@
     }
 
     for (const side of [-1, 1]) {
-      const eyeX = 2;
-      const eyeY = side * 9;
+      const eyeX = 1;
+      const eyeY = side * 9.5;
       context.shadowColor = "rgba(76, 30, 45, .26)";
-      context.shadowBlur = 3;
-      context.shadowOffsetY = 1;
+      context.shadowBlur = 4;
+      context.shadowOffsetY = 1.2;
       context.beginPath();
-      context.ellipse(eyeX, eyeY, 8.8, 9.8, 0, 0, Math.PI * 2);
-      context.fillStyle = "#fff8ed";
+      context.ellipse(eyeX, eyeY, 7.3, 8.1, 0, 0, Math.PI * 2);
+      context.fillStyle = "rgba(98, 42, 59, .54)";
       context.fill();
       context.shadowBlur = 0;
       context.shadowOffsetY = 0;
       context.beginPath();
-      context.ellipse(eyeX + .7, eyeY, 6.8, 8, 0, 0, Math.PI * 2);
-      context.fillStyle = "#f39a38";
+      context.ellipse(eyeX + .5, eyeY, 5.7, 6.7, 0, 0, Math.PI * 2);
+      context.fillStyle = "#fff6e8";
       context.fill();
       context.beginPath();
-      context.ellipse(eyeX + 1, eyeY, 4.2, 6.4, 0, 0, Math.PI * 2);
+      context.ellipse(eyeX + 1.5, eyeY, 3.7, 5.3, 0, 0, Math.PI * 2);
+      context.fillStyle = "#d87938";
+      context.fill();
+      context.beginPath();
+      context.ellipse(eyeX + 2, eyeY, 1.25, 4.1, 0, 0, Math.PI * 2);
       context.fillStyle = "#24161a";
       context.fill();
       context.beginPath();
-      context.ellipse(eyeX + 2.3, eyeY - 2.8, 2.2, 2.7, -.25, 0, Math.PI * 2);
+      context.ellipse(eyeX + 2.5, eyeY - 2.5, 1.25, 1.8, -.25, 0, Math.PI * 2);
       context.fillStyle = "#fffefa";
       context.fill();
       context.beginPath();
-      context.arc(eyeX - 1.4, eyeY + 3.5, .85, 0, Math.PI * 2);
-      context.fillStyle = "rgba(255,255,255,.86)";
+      context.moveTo(eyeX - 6, eyeY - 1);
+      context.quadraticCurveTo(eyeX, eyeY - 9, eyeX + 7, eyeY - 1);
+      context.strokeStyle = "rgba(130, 53, 75, .74)";
+      context.lineWidth = 1.3;
+      context.stroke();
+      context.beginPath();
+      context.arc(eyeX - 1.4, eyeY + 3, .7, 0, Math.PI * 2);
+      context.fillStyle = "rgba(255,255,255,.8)";
       context.fill();
     }
 
     context.beginPath();
-    context.ellipse(24, -2.7, 1.15, 1.9, 0, 0, Math.PI * 2);
-    context.ellipse(24, 2.7, 1.15, 1.9, 0, 0, Math.PI * 2);
-    context.fillStyle = "#9e4355";
+    context.ellipse(28, -3.2, 1.15, 1.8, -.25, 0, Math.PI * 2);
+    context.ellipse(28, 3.2, 1.15, 1.8, .25, 0, Math.PI * 2);
+    context.fillStyle = "#9d405b";
     context.fill();
     context.beginPath();
-    context.moveTo(11, 9);
-    context.quadraticCurveTo(17, 15, 23, 8);
+    context.moveTo(12, 11);
+    context.quadraticCurveTo(20, 15, 25, 8);
     context.strokeStyle = "#914751";
-    context.lineWidth = 1.4;
+    context.lineWidth = 1.2;
     context.lineCap = "round";
     context.stroke();
     context.beginPath();
-    context.arc(27, 0, 1.2, 0, Math.PI * 2);
-    context.fillStyle = "#fff0ce";
+    context.arc(30, 0, 1.3, 0, Math.PI * 2);
+    context.fillStyle = "#fff2d6";
     context.fill();
+
+    const tonguePulse = (Math.sin(now * .0018) + 1) / 2;
+    if (tonguePulse > .9) {
+      const tongueLength = 3 + (tonguePulse - .9) * 55;
+      context.beginPath();
+      context.moveTo(30, 0);
+      context.lineTo(30 + tongueLength, 0);
+      context.moveTo(30 + tongueLength, 0);
+      context.lineTo(34 + tongueLength, -2.8);
+      context.moveTo(30 + tongueLength, 0);
+      context.lineTo(34 + tongueLength, 2.8);
+      context.strokeStyle = "#f05d83";
+      context.lineWidth = 1.8;
+      context.lineCap = "round";
+      context.stroke();
+    }
     context.restore();
 
     const pulseAge = now - clickTime;
@@ -190,8 +248,14 @@
 
   function draw(now) {
     frame = 0;
+    if (minimumFrame && now - lastDrawTime < minimumFrame) {
+      frame = window.requestAnimationFrame(draw);
+      return;
+    }
+    lastDrawTime = now;
     context.clearRect(0, 0, width, height);
     if (!active || document.hidden) return;
+    if (autonomous && !reducedMotion) moveAutonomousTarget(now);
 
     points[0].x = target.x - Math.cos(angle) * 18;
     points[0].y = target.y - Math.sin(angle) * 18;
@@ -317,20 +381,30 @@
     context.shadowBlur = 0;
     context.shadowOffsetY = 0;
     drawHead(now);
-    frame = window.requestAnimationFrame(draw);
+    if (!reducedMotion) frame = window.requestAnimationFrame(draw);
   }
 
-  document.addEventListener("pointermove", followPointer, { passive: true });
-  document.addEventListener("pointerdown", () => {
-    clickTime = performance.now();
-    requestDraw();
-  }, { passive: true });
-  document.addEventListener("pointerleave", leavePage);
-  window.addEventListener("blur", leavePage);
-  window.addEventListener("focus", requestDraw);
+  if (!autonomous) {
+    document.addEventListener("pointermove", followPointer, { passive: true });
+    document.addEventListener("pointerdown", () => {
+      clickTime = performance.now();
+      requestDraw();
+    }, { passive: true });
+    document.addEventListener("pointerleave", leavePage);
+    window.addEventListener("blur", leavePage);
+    window.addEventListener("focus", requestDraw);
+  }
   window.addEventListener("resize", resize, { passive: true });
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && active) requestDraw();
   });
   resize();
+  if (autonomous) {
+    target.x = width * .5;
+    target.y = height * .52;
+    active = true;
+    canvas.classList.add("is-visible");
+    initializeBody();
+    requestDraw();
+  }
 })();

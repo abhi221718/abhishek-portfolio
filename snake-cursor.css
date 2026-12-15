@@ -13,7 +13,3 @@
 html.snake-cursor-enabled,
 html.snake-cursor-enabled * { cursor: none !important; }
 html.snake-cursor-enabled :is(input, textarea, [contenteditable="true"]) { cursor: text !important; }
-
-@media (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .snake-cursor-canvas { display: none; }
-}
