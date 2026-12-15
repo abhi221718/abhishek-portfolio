@@ -3,8 +3,8 @@
   z-index: 9998;
   top: 0;
   left: 0;
-  width: 92px;
-  height: 66px;
+  width: 84px;
+  height: 98px;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -109,7 +109,7 @@
 }
 
 @media (max-width: 520px) {
-  .dog-runner { width: 76px; height: 55px; }
+  .dog-runner { width: 72px; height: 84px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

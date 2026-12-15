@@ -8,7 +8,7 @@
     <title>Abhishek Sharma — Designer & Developer</title>
     <link rel="stylesheet" href="styles.css?v=profile-sides-glow-1" />
     <link rel="stylesheet" href="snake-cursor.css?v=3" />
-    <link rel="stylesheet" href="dog-runner.css?v=2" />
+    <link rel="stylesheet" href="dog-runner.css?v=3" />
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -308,69 +308,111 @@
     </main>
 
     <div class="dog-runner" aria-hidden="true">
-      <svg class="dog-runner__art" viewBox="0 0 120 82">
+      <svg class="dog-runner__art" viewBox="0 0 120 140">
         <defs>
-          <linearGradient id="dog-fur" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ffe2b7" />
-            <stop offset=".48" stop-color="#d89a5d" />
-            <stop offset="1" stop-color="#9d593c" />
+          <linearGradient id="puppy-fur" x1=".15" y1="0" x2=".82" y2="1">
+            <stop offset="0" stop-color="#fffef8" />
+            <stop offset=".48" stop-color="#f2eadc" />
+            <stop offset="1" stop-color="#c9b9a2" />
           </linearGradient>
-          <linearGradient id="dog-muzzle" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#fff3dc" />
-            <stop offset="1" stop-color="#e9c79e" />
+          <linearGradient id="puppy-ear" x1=".1" y1="0" x2=".9" y2="1">
+            <stop offset="0" stop-color="#f6eee2" />
+            <stop offset=".7" stop-color="#d4c2aa" />
+            <stop offset="1" stop-color="#a98f78" />
           </linearGradient>
-          <radialGradient id="dog-highlight" cx=".35" cy=".25">
-            <stop offset="0" stop-color="#fff9e9" stop-opacity=".85" />
-            <stop offset="1" stop-color="#fff9e9" stop-opacity="0" />
+          <radialGradient id="puppy-highlight" cx=".34" cy=".2">
+            <stop offset="0" stop-color="#fff" stop-opacity=".95" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="puppy-eye" cx=".35" cy=".3">
+            <stop offset="0" stop-color="#a8f4ff" />
+            <stop offset=".6" stop-color="#39a8df" />
+            <stop offset="1" stop-color="#17618e" />
+          </radialGradient>
+          <linearGradient id="basket-weave" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d99743" />
+            <stop offset=".55" stop-color="#aa6428" />
+            <stop offset="1" stop-color="#744019" />
           </radialGradient>
         </defs>
         <g class="dog-runner__tail">
-          <path d="M28 42C15 39 9 31 12 22c2-6 7-8 12-6-4 4-4 9 0 13 3 3 6 5 10 5" fill="none" stroke="#a86143" stroke-width="8" stroke-linecap="round" />
-          <path d="M17 25c1-3 3-5 6-5" fill="none" stroke="#f1c48f" stroke-width="2" stroke-linecap="round" />
+          <path d="M39 82c-17 1-24-9-19-20 3-6 9-7 14-3-7 3-8 8-3 12 3 3 8 3 13 2" fill="none" stroke="#d8c8b3" stroke-width="11" stroke-linecap="round" />
+          <path d="M23 63c2-4 5-5 8-4" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" />
         </g>
         <g class="dog-runner__leg dog-runner__leg--rear-a">
-          <path d="M39 49c-2 7-5 11-5 17" fill="none" stroke="#a86143" stroke-width="8" stroke-linecap="round" />
-          <path d="M34 66h8" fill="none" stroke="#f5d4a9" stroke-width="5" stroke-linecap="round" />
+          <path d="M45 99c-5 7-7 14-4 20" fill="none" stroke="#cdbca7" stroke-width="12" stroke-linecap="round" />
+          <ellipse cx="42" cy="119" rx="9" ry="5" fill="#fffaf0" />
         </g>
         <g class="dog-runner__leg dog-runner__leg--rear-b">
-          <path d="M54 50c2 6 1 11 3 16" fill="none" stroke="#bb794d" stroke-width="8" stroke-linecap="round" />
-          <path d="M57 66h8" fill="none" stroke="#f5d4a9" stroke-width="5" stroke-linecap="round" />
+          <path d="M75 98c5 8 7 15 4 21" fill="none" stroke="#bca990" stroke-width="12" stroke-linecap="round" />
+          <ellipse cx="78" cy="119" rx="9" ry="5" fill="#f3ebde" />
         </g>
         <g class="dog-runner__body">
-          <path d="M24 43c0-12 10-20 27-21l17 1c11 1 18 8 19 18l-3 12c-8 8-20 11-34 10-16-1-25-7-26-20Z" fill="url(#dog-fur)" stroke="#8b503b" stroke-width="1.5" />
-          <path d="M37 48c7 5 20 7 32 4-3 7-10 10-19 9-7-1-12-5-13-13Z" fill="url(#dog-muzzle)" opacity=".92" />
-          <ellipse cx="46" cy="31" rx="22" ry="9" fill="url(#dog-highlight)" />
-        </g>
-        <g class="dog-runner__leg dog-runner__leg--front-a">
-          <path d="M70 48c-1 7 2 12 1 18" fill="none" stroke="#b8774b" stroke-width="8" stroke-linecap="round" />
-          <path d="M71 66h8" fill="none" stroke="#ffe0b5" stroke-width="5" stroke-linecap="round" />
-        </g>
-        <g class="dog-runner__leg dog-runner__leg--front-b">
-          <path d="M81 45c4 7 7 12 8 20" fill="none" stroke="#9e6042" stroke-width="8" stroke-linecap="round" />
-          <path d="M86 66h8" fill="none" stroke="#ffe0b5" stroke-width="5" stroke-linecap="round" />
+          <ellipse cx="60" cy="87" rx="27" ry="32" fill="url(#puppy-fur)" stroke="#b8a790" stroke-width="1.2" />
+          <ellipse cx="60" cy="94" rx="17" ry="23" fill="#fffaf1" opacity=".8" />
+          <ellipse cx="51" cy="66" rx="17" ry="8" fill="url(#puppy-highlight)" />
+          <g class="dog-runner__basket-handle">
+            <path d="M36 112c1-19 10-29 24-29s23 10 24 29" fill="none" stroke="#71411e" stroke-width="5" stroke-linecap="round" />
+            <path d="M38 111c2-16 10-24 22-24s20 8 22 24" fill="none" stroke="#d99b4d" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+          <g class="dog-runner__eggs">
+            <ellipse cx="46" cy="103" rx="8" ry="13" fill="#ff6386" stroke="#c43f61" stroke-width="1" />
+            <path d="M40 104q6-5 12 0" fill="none" stroke="#ffd9df" stroke-width="2" />
+            <ellipse cx="59" cy="98" rx="8" ry="15" fill="#ffbf35" stroke="#d58120" stroke-width="1" />
+            <path d="M53 98q6-5 12 0" fill="none" stroke="#fff0a1" stroke-width="2" />
+            <ellipse cx="74" cy="103" rx="8" ry="13" fill="#36a9e7" stroke="#176caa" stroke-width="1" />
+            <path d="M68 104q6-5 12 0" fill="none" stroke="#c9f4ff" stroke-width="2" />
+            <ellipse cx="84" cy="107" rx="6" ry="10" fill="#a5d94b" stroke="#6b9b31" stroke-width="1" />
+          </g>
+          <g class="dog-runner__basket">
+            <path d="M31 108q29 8 58 0l-5 24q-24 10-48 0Z" fill="url(#basket-weave)" stroke="#70401d" stroke-width="1.5" />
+            <path d="M34 116q25 7 52 0M33 123q27 7 51 0M35 130q24 6 47 0" fill="none" stroke="#f3bd68" stroke-width="2" opacity=".8" />
+            <path d="M43 112l-2 21M53 114l-1 22M64 114l1 22M75 113l3 21" fill="none" stroke="#82491f" stroke-width="1.5" opacity=".8" />
+            <path d="M30 109q30 8 60 0l-2 6q-28 8-56 0Z" fill="#e6ad58" stroke="#77431e" stroke-width="1.2" />
+            <ellipse cx="43" cy="114" rx="1.2" ry="1.8" fill="#ffe5ab" />
+            <ellipse cx="76" cy="114" rx="1.2" ry="1.8" fill="#ffe5ab" />
+          </g>
+          <g class="dog-runner__leg dog-runner__leg--front-a">
+            <path d="M47 78c-7 8-7 19 0 29" fill="none" stroke="#e9dfd0" stroke-width="9" stroke-linecap="round" />
+            <ellipse cx="48" cy="107" rx="7" ry="5" fill="#fffdf7" stroke="#c9b9a4" stroke-width="1" />
+            <path d="M46 107v2M50 107v2" stroke="#b49e84" stroke-width="1" stroke-linecap="round" />
+          </g>
+          <g class="dog-runner__leg dog-runner__leg--front-b">
+            <path d="M73 78c7 8 7 19 0 29" fill="none" stroke="#d8cbb8" stroke-width="9" stroke-linecap="round" />
+            <ellipse cx="72" cy="107" rx="7" ry="5" fill="#f5eee4" stroke="#b9a78f" stroke-width="1" />
+            <path d="M70 107v2M74 107v2" stroke="#a89278" stroke-width="1" stroke-linecap="round" />
+          </g>
         </g>
         <g class="dog-runner__head">
-          <path d="M78 26c2-11 13-16 23-10 6 4 8 11 6 19l8 5c3 2 2 6-2 8l-13 3c-10 0-19-4-23-12Z" fill="url(#dog-fur)" stroke="#8b503b" stroke-width="1.5" />
-          <path d="M83 20c-5-11-3-16 1-17 8 3 12 9 12 16Z" fill="#9b6045" stroke="#784530" stroke-width="1.2" />
-          <path d="M100 35c8-4 16 0 17 5-2 5-8 7-16 5-5-2-7-6-1-10Z" fill="url(#dog-muzzle)" />
+          <path d="M39 31c-15-8-23 2-19 19 2 12 10 20 20 14l8-21Z" fill="url(#puppy-ear)" stroke="#b4a28d" stroke-width="1.2" />
+          <path d="M81 31c15-8 23 2 19 19-2 12-10 20-20 14l-8-21Z" fill="url(#puppy-ear)" stroke="#a9947d" stroke-width="1.2" />
+          <path d="M33 43c0-20 12-31 27-31s27 11 27 31c0 20-11 32-27 32S33 63 33 43Z" fill="url(#puppy-fur)" stroke="#b6a58f" stroke-width="1.4" />
+          <path d="M38 29c4-11 12-17 22-17 8 0 15 4 20 12-10-4-18-3-25 1-6 3-11 5-17 4Z" fill="#fff" opacity=".72" />
+          <ellipse cx="48" cy="43" rx="9" ry="11" fill="#fff" />
+          <ellipse cx="72" cy="43" rx="9" ry="11" fill="#fff" />
           <g class="dog-runner__eye-open">
-            <ellipse cx="92" cy="27" rx="2.3" ry="2.8" fill="#30201b" />
-            <circle cx="92.8" cy="26.2" r=".75" fill="#fff8e6" />
+            <ellipse cx="49" cy="44" rx="5.6" ry="7.5" fill="url(#puppy-eye)" />
+            <ellipse cx="71" cy="44" rx="5.6" ry="7.5" fill="url(#puppy-eye)" />
+            <ellipse cx="50" cy="45" rx="2.8" ry="5" fill="#15232c" />
+            <ellipse cx="72" cy="45" rx="2.8" ry="5" fill="#15232c" />
+            <circle cx="51" cy="41" r="2" fill="#fff" />
+            <circle cx="73" cy="41" r="2" fill="#fff" />
           </g>
-          <path class="dog-runner__eye-closed" d="M89.5 28q2.5 2.2 5 0" fill="none" stroke="#493029" stroke-width="1.5" stroke-linecap="round" />
-          <ellipse cx="115" cy="37" rx="3.1" ry="2.3" fill="#392522" />
-          <path d="M104 45c3 2 7 2 10 0" fill="none" stroke="#855443" stroke-width="1.2" stroke-linecap="round" />
-          <path class="dog-runner__tongue" d="M105 44c2 2 6 2 8 0l-.5 7c-.2 4-5.8 4-6.2 0Z" fill="#ec6576" stroke="#ba465c" stroke-width=".8" />
-          <path d="M78 31c4 4 5 8 5 12" fill="none" stroke="#e45f68" stroke-width="4" />
-          <circle cx="80" cy="39" r="2" fill="#ffe59c" />
-          <ellipse cx="102" cy="20" rx="7" ry="4" fill="url(#dog-highlight)" />
+          <path class="dog-runner__eye-closed" d="M42 44q6 5 12 0M66 44q6 5 12 0" fill="none" stroke="#715e50" stroke-width="2" stroke-linecap="round" />
+          <ellipse cx="60" cy="56" rx="17" ry="12" fill="#fffaf0" stroke="#d5c7b5" stroke-width=".8" />
+          <ellipse cx="60" cy="52" rx="7.5" ry="5.8" fill="#302b2a" />
+          <ellipse cx="58" cy="50.5" rx="2.2" ry="1.1" fill="#fff" opacity=".9" />
+          <path d="M60 57c0 5-4 7-8 7M60 57c0 5 4 7 8 7" fill="none" stroke="#856f60" stroke-width="1.6" stroke-linecap="round" />
+          <path class="dog-runner__tongue" d="M55 63q5 3 10 0l-1 7q-1 6-5 4-4-2-4-11Z" fill="#f06c85" stroke="#c94764" stroke-width="1" />
+          <path d="M59 66v4" stroke="#ffc0c9" stroke-width=".8" stroke-linecap="round" />
+          <ellipse cx="46" cy="34" rx="12" ry="8" fill="url(#puppy-highlight)" />
         </g>
-        <g class="dog-runner__sniff-trails" fill="none" stroke="#fff0d9" stroke-width="1.5" stroke-linecap="round">
-          <path d="M117 30q3-2 4 0M118 34q3-1 4 1" />
+        <g class="dog-runner__sniff-trails" fill="none" stroke="#fff8ec" stroke-width="1.8" stroke-linecap="round">
+          <path d="M83 51q4-3 6 0M84 56q4-2 6 1" />
         </g>
-        <g class="dog-runner__sleep-marks" fill="#fff0d9" font-family="system-ui, sans-serif" font-weight="700">
-          <text x="85" y="14" font-size="11">z</text>
-          <text x="98" y="7" font-size="8">z</text>
+        <g class="dog-runner__sleep-marks" fill="#d8f5ff" font-family="system-ui, sans-serif" font-weight="700">
+          <text x="81" y="19" font-size="13">z</text>
+          <text x="96" y="11" font-size="9">z</text>
         </g>
       </svg>
     </div>

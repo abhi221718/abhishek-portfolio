@@ -1,10 +1,10 @@
-const CACHE_NAME = "abhishek-portfolio-v27";
+const CACHE_NAME = "abhishek-portfolio-v28";
 const APP_FILES = [
   "./",
   "./index.html",
   "./styles.css?v=profile-sides-glow-1",
   "./snake-cursor.css?v=3",
-  "./dog-runner.css?v=2",
+  "./dog-runner.css?v=3",
   "./dog-runner.js?v=2",
   "./snake-cursor.js?v=12",
   "./script.js?v=10",
