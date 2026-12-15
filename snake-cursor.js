@@ -11,7 +11,7 @@
 
   const root = document.documentElement;
   const spacing = 7.5;
-  const points = Array.from({ length: 19 }, () => ({ x: -100, y: -100 }));
+  const points = Array.from({ length: 24 }, () => ({ x: -100, y: -100 }));
   const target = { x: -100, y: -100 };
   let angle = -Math.PI / 2;
   let initialized = false;
@@ -77,75 +77,101 @@
   function drawHead(now) {
     const forwardX = Math.cos(angle);
     const forwardY = Math.sin(angle);
-    const centerX = target.x - forwardX * 20;
-    const centerY = target.y - forwardY * 20;
+    const centerX = target.x - forwardX * 22;
+    const centerY = target.y - forwardY * 22;
     context.save();
     context.beginPath();
     context.translate(centerX, centerY);
     context.rotate(angle);
-    const headGradient = context.createRadialGradient(-7, -9, 1, 0, 0, 25);
-    headGradient.addColorStop(0, "#fff3d8");
-    headGradient.addColorStop(.32, "#ffc995");
-    headGradient.addColorStop(.72, "#f18c91");
-    headGradient.addColorStop(1, "#c95076");
+    const headGradient = context.createRadialGradient(-9, -11, 1, 0, 0, 30);
+    headGradient.addColorStop(0, "#fff1d9");
+    headGradient.addColorStop(.3, "#ffd0a1");
+    headGradient.addColorStop(.66, "#f39a98");
+    headGradient.addColorStop(1, "#bd4f73");
     context.shadowColor = "rgba(255, 120, 151, .48)";
-    context.shadowBlur = 13;
-    context.ellipse(0, 0, 23, 19, 0, 0, Math.PI * 2);
+    context.shadowBlur = 16;
+    context.ellipse(-1, 0, 27, 22, 0, 0, Math.PI * 2);
     context.fillStyle = headGradient;
     context.fill();
-    context.lineWidth = 1.2;
-    context.strokeStyle = "rgba(255, 226, 205, .88)";
+    context.lineWidth = 1.4;
+    context.strokeStyle = "rgba(255, 225, 203, .9)";
     context.stroke();
 
+    const snoutGradient = context.createRadialGradient(12, -6, 1, 16, 1, 17);
+    snoutGradient.addColorStop(0, "#ffe8c8");
+    snoutGradient.addColorStop(.55, "#ffc2a0");
+    snoutGradient.addColorStop(1, "#e67b87");
     context.beginPath();
-    context.ellipse(-11, -2, 3.2, 2.3, -.35, 0, Math.PI * 2);
-    context.ellipse(-8, -11, 2.2, 1.6, .25, 0, Math.PI * 2);
-    context.fillStyle = "rgba(232, 99, 130, .72)";
+    context.ellipse(14, 1, 15, 12, 0, 0, Math.PI * 2);
+    context.fillStyle = snoutGradient;
     context.fill();
-    context.beginPath();
-    context.ellipse(-12, -3, 1.1, .7, -.35, 0, Math.PI * 2);
-    context.fillStyle = "rgba(255, 232, 215, .72)";
-    context.fill();
+    context.strokeStyle = "rgba(255, 225, 205, .54)";
+    context.lineWidth = .8;
+    context.stroke();
+
+    for (const [spotX, spotY, radius] of [
+      [-17, -11, 3.1], [-9, -16, 2.5], [-5, -12, 1.8], [-17, 0, 2]
+    ]) {
+      const spotGradient = context.createRadialGradient(
+        spotX - radius * .35,
+        spotY - radius * .4,
+        .2,
+        spotX,
+        spotY,
+        radius
+      );
+      spotGradient.addColorStop(0, "rgba(255, 223, 201, .9)");
+      spotGradient.addColorStop(1, "rgba(225, 92, 130, .76)");
+      context.beginPath();
+      context.arc(spotX, spotY, radius, 0, Math.PI * 2);
+      context.fillStyle = spotGradient;
+      context.fill();
+    }
 
     for (const side of [-1, 1]) {
-      const eyeX = 1.5;
-      const eyeY = side * 8;
+      const eyeX = 2;
+      const eyeY = side * 9;
+      context.shadowColor = "rgba(76, 30, 45, .26)";
+      context.shadowBlur = 3;
+      context.shadowOffsetY = 1;
       context.beginPath();
-      context.ellipse(eyeX, eyeY, 7.4, 8.3, 0, 0, Math.PI * 2);
-      context.fillStyle = "#fff4e8";
+      context.ellipse(eyeX, eyeY, 8.8, 9.8, 0, 0, Math.PI * 2);
+      context.fillStyle = "#fff8ed";
+      context.fill();
+      context.shadowBlur = 0;
+      context.shadowOffsetY = 0;
+      context.beginPath();
+      context.ellipse(eyeX + .7, eyeY, 6.8, 8, 0, 0, Math.PI * 2);
+      context.fillStyle = "#f39a38";
       context.fill();
       context.beginPath();
-      context.ellipse(eyeX + 1, eyeY, 5.2, 6.3, 0, 0, Math.PI * 2);
-      context.fillStyle = "#f4a443";
+      context.ellipse(eyeX + 1, eyeY, 4.2, 6.4, 0, 0, Math.PI * 2);
+      context.fillStyle = "#24161a";
       context.fill();
       context.beginPath();
-      context.ellipse(eyeX + 1.5, eyeY, 3.5, 5.2, 0, 0, Math.PI * 2);
-      context.fillStyle = "#26191b";
+      context.ellipse(eyeX + 2.3, eyeY - 2.8, 2.2, 2.7, -.25, 0, Math.PI * 2);
+      context.fillStyle = "#fffefa";
       context.fill();
       context.beginPath();
-      context.ellipse(eyeX + 2.6, eyeY - 2.1, 1.7, 2.1, -.25, 0, Math.PI * 2);
-      context.fillStyle = "#fffdf8";
-      context.fill();
-      context.beginPath();
-      context.arc(eyeX - 1, eyeY + 2.8, .7, 0, Math.PI * 2);
-      context.fillStyle = "rgba(255,255,255,.75)";
+      context.arc(eyeX - 1.4, eyeY + 3.5, .85, 0, Math.PI * 2);
+      context.fillStyle = "rgba(255,255,255,.86)";
       context.fill();
     }
 
     context.beginPath();
-    context.ellipse(18, -2, 1.2, 2, 0, 0, Math.PI * 2);
-    context.ellipse(18, 3, 1.2, 2, 0, 0, Math.PI * 2);
-    context.fillStyle = "#9e4154";
+    context.ellipse(24, -2.7, 1.15, 1.9, 0, 0, Math.PI * 2);
+    context.ellipse(24, 2.7, 1.15, 1.9, 0, 0, Math.PI * 2);
+    context.fillStyle = "#9e4355";
     context.fill();
     context.beginPath();
-    context.moveTo(9, 9);
-    context.quadraticCurveTo(14, 14, 19, 8);
-    context.strokeStyle = "#8d4551";
-    context.lineWidth = 1.2;
+    context.moveTo(11, 9);
+    context.quadraticCurveTo(17, 15, 23, 8);
+    context.strokeStyle = "#914751";
+    context.lineWidth = 1.4;
     context.lineCap = "round";
     context.stroke();
     context.beginPath();
-    context.arc(20, 0, 1.5, 0, Math.PI * 2);
+    context.arc(27, 0, 1.2, 0, Math.PI * 2);
     context.fillStyle = "#fff0ce";
     context.fill();
     context.restore();
@@ -155,7 +181,7 @@
       const progress = pulseAge / 360;
       context.beginPath();
       context.arc(target.x, target.y, 8 + progress * 18, 0, Math.PI * 2);
-      context.strokeStyle = `rgba(255, 168, 130, ${.55 * (1 - progress)})`;
+      context.strokeStyle = `rgba(255, 168, 151, ${.55 * (1 - progress)})`;
       context.lineWidth = 1.5;
       context.stroke();
     }
@@ -186,33 +212,12 @@
       const tangentX = previous.x - next.x;
       const tangentY = previous.y - next.y;
       const length = Math.hypot(tangentX, tangentY) || 1;
-      const wave = Math.sin(now * .008 - index * .72) * (index / points.length) * 2.2;
+      const wave = Math.sin(now * .008 - index * .72) * (index / points.length) * 3.6;
       return {
         x: point.x - (tangentY / length) * wave,
         y: point.y + (tangentX / length) * wave
       };
     });
-
-    const bodyGradient = context.createLinearGradient(
-      target.x - 8,
-      target.y - 8,
-      target.x + 8,
-      target.y + 8
-    );
-    bodyGradient.addColorStop(0, "#ffe4c1");
-    bodyGradient.addColorStop(.2, "#ffad80");
-    bodyGradient.addColorStop(.5, "#f47782");
-    bodyGradient.addColorStop(.78, "#ca4d73");
-    bodyGradient.addColorStop(1, "#753354");
-    const bellyGradient = context.createLinearGradient(
-      target.x - 5,
-      target.y - 5,
-      target.x + 5,
-      target.y + 5
-    );
-    bellyGradient.addColorStop(0, "#fff6df");
-    bellyGradient.addColorStop(.55, "#f8d9bd");
-    bellyGradient.addColorStop(1, "#d99b88");
 
     context.lineCap = "round";
     context.lineJoin = "round";
@@ -220,35 +225,57 @@
       const start = renderedPoints[index];
       const end = renderedPoints[index + 1];
       const taper = 1 - index / renderedPoints.length;
+      const segmentX = end.x - start.x;
+      const segmentY = end.y - start.y;
+      const segmentLength = Math.hypot(segmentX, segmentY) || 1;
+      const normalX = -segmentY / segmentLength;
+      const normalY = segmentX / segmentLength;
+      const bodyWidth = 3 + taper * 16;
+      const bodyGradient = context.createLinearGradient(
+        start.x - normalX * bodyWidth / 2,
+        start.y - normalY * bodyWidth / 2,
+        start.x + normalX * bodyWidth / 2,
+        start.y + normalY * bodyWidth / 2
+      );
+      bodyGradient.addColorStop(0, "#ffe1bf");
+      bodyGradient.addColorStop(.2, "#ffbd91");
+      bodyGradient.addColorStop(.48, "#ee8087");
+      bodyGradient.addColorStop(.76, "#ce5377");
+      bodyGradient.addColorStop(1, "#813252");
+
       context.beginPath();
       context.moveTo(start.x, start.y);
       context.lineTo(end.x, end.y);
-      context.lineWidth = 3 + taper * 13;
-      context.strokeStyle = bodyGradient;
+      context.lineWidth = bodyWidth + 1.2;
+      context.strokeStyle = "rgba(112, 42, 69, .72)";
       context.shadowColor = "rgba(104, 35, 58, .42)";
       context.shadowBlur = 5;
       context.shadowOffsetY = 2;
       context.stroke();
 
       context.beginPath();
-      const segmentX = end.x - start.x;
-      const segmentY = end.y - start.y;
-      const segmentLength = Math.hypot(segmentX, segmentY) || 1;
-      const normalX = -segmentY / segmentLength;
-      const normalY = segmentX / segmentLength;
-      context.moveTo(start.x + normalX * 3.1, start.y + normalY * 3.1);
-      context.lineTo(end.x + normalX * 3.1, end.y + normalY * 3.1);
-      context.lineWidth = Math.max(.8, taper * 4.8);
-      context.strokeStyle = bellyGradient;
+      context.moveTo(start.x, start.y);
+      context.lineTo(end.x, end.y);
+      context.lineWidth = bodyWidth;
+      context.strokeStyle = bodyGradient;
+      context.shadowBlur = 0;
+      context.shadowOffsetY = 2;
+      context.stroke();
+
+      context.beginPath();
+      context.moveTo(start.x + normalX * bodyWidth * .2, start.y + normalY * bodyWidth * .2);
+      context.lineTo(end.x + normalX * bodyWidth * .2, end.y + normalY * bodyWidth * .2);
+      context.lineWidth = Math.max(.7, bodyWidth * .38);
+      context.strokeStyle = "#f8d6b7";
       context.shadowBlur = 2;
       context.shadowOffsetY = 0;
       context.stroke();
 
       context.beginPath();
-      context.moveTo(start.x - normalX * 4.6, start.y - normalY * 4.6);
-      context.lineTo(end.x - normalX * 4.6, end.y - normalY * 4.6);
-      context.lineWidth = Math.max(.6, taper * 2);
-      context.strokeStyle = "rgba(255, 227, 216, .62)";
+      context.moveTo(start.x - normalX * bodyWidth * .3, start.y - normalY * bodyWidth * .3);
+      context.lineTo(end.x - normalX * bodyWidth * .3, end.y - normalY * bodyWidth * .3);
+      context.lineWidth = Math.max(.5, bodyWidth * .13);
+      context.strokeStyle = "rgba(255, 237, 220, .78)";
       context.stroke();
     }
 
@@ -260,12 +287,12 @@
       context.translate(point.x, point.y);
       context.rotate(segmentAngle);
       context.beginPath();
-      context.ellipse(0, -2.7, 2.2, 1.35, 0, 0, Math.PI * 2);
-      context.fillStyle = "rgba(255, 214, 193, .72)";
+      context.ellipse(0, -4, 2.4, 1.3, 0, 0, Math.PI * 2);
+      context.fillStyle = "rgba(255, 218, 198, .78)";
       context.fill();
       context.beginPath();
-      context.ellipse(0, -2.7, 2.2, 1.35, 0, 0, Math.PI * 2);
-      context.strokeStyle = "rgba(159, 63, 83, .4)";
+      context.ellipse(0, -4, 2.4, 1.3, 0, 0, Math.PI * 2);
+      context.strokeStyle = "rgba(159, 63, 83, .48)";
       context.lineWidth = .55;
       context.stroke();
       context.beginPath();
