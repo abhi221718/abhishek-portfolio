@@ -23,9 +23,98 @@
   let pixelRatio = 1;
   let clickTime = -Infinity;
   let lastDrawTime = 0;
+  let faceImage = null;
+  let faceObjectUrl = "";
+  let faceRequest = 0;
   const minimumFrame = coarsePointer && !reducedMotion ? 1000 / 30 : 0;
 
   document.body.append(canvas);
+
+  const faceTools = document.createElement("div");
+  faceTools.className = "snake-face-tools";
+  faceTools.setAttribute("role", "group");
+  faceTools.setAttribute("aria-label", "Snake head face controls");
+
+  const faceFileInput = document.createElement("input");
+  faceFileInput.type = "file";
+  faceFileInput.accept = "image/*";
+  faceFileInput.hidden = true;
+  faceFileInput.setAttribute("aria-label", "Choose an image for the snake's head");
+
+  const addFaceButton = document.createElement("button");
+  addFaceButton.type = "button";
+  addFaceButton.textContent = "Add face";
+  addFaceButton.setAttribute("aria-label", "Add or change the snake's face");
+
+  const removeFaceButton = document.createElement("button");
+  removeFaceButton.type = "button";
+  removeFaceButton.textContent = "Remove";
+  removeFaceButton.hidden = true;
+  removeFaceButton.setAttribute("aria-label", "Remove the custom snake face");
+
+  const faceStatus = document.createElement("span");
+  faceStatus.className = "snake-face-status";
+  faceStatus.setAttribute("role", "status");
+  faceStatus.setAttribute("aria-live", "polite");
+
+  faceTools.append(faceFileInput, addFaceButton, removeFaceButton, faceStatus);
+  document.body.append(faceTools);
+
+  addFaceButton.addEventListener("click", () => {
+    faceFileInput.value = "";
+    faceFileInput.click();
+  });
+
+  faceFileInput.addEventListener("change", () => {
+    const file = faceFileInput.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      faceStatus.textContent = "Choose an image file.";
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      faceStatus.textContent = "Choose an image under 5 MB.";
+      return;
+    }
+
+    const requestId = ++faceRequest;
+    const objectUrl = URL.createObjectURL(file);
+    const image = new Image();
+    image.addEventListener("load", () => {
+      if (requestId !== faceRequest) {
+        URL.revokeObjectURL(objectUrl);
+        return;
+      }
+      if (faceObjectUrl) URL.revokeObjectURL(faceObjectUrl);
+      faceObjectUrl = objectUrl;
+      faceImage = image;
+      addFaceButton.textContent = "Change face";
+      removeFaceButton.hidden = false;
+      faceStatus.textContent = "Face added for this visit.";
+      requestDraw();
+    });
+    image.addEventListener("error", () => {
+      URL.revokeObjectURL(objectUrl);
+      if (requestId === faceRequest) faceStatus.textContent = "That image couldn't be loaded.";
+    });
+    image.src = objectUrl;
+  });
+
+  removeFaceButton.addEventListener("click", () => {
+    faceRequest += 1;
+    if (faceObjectUrl) URL.revokeObjectURL(faceObjectUrl);
+    faceObjectUrl = "";
+    faceImage = null;
+    faceFileInput.value = "";
+    addFaceButton.textContent = "Add face";
+    removeFaceButton.hidden = true;
+    faceStatus.textContent = "Custom face removed.";
+    requestDraw();
+  });
+
+  window.addEventListener("pagehide", () => {
+    if (faceObjectUrl) URL.revokeObjectURL(faceObjectUrl);
+  }, { once: true });
 
   function resize() {
     pixelRatio = Math.min(window.devicePixelRatio || 1, coarsePointer ? 1.5 : 2);
@@ -96,6 +185,17 @@
     requestDraw();
   }
 
+  function traceHeadShape() {
+    context.beginPath();
+    context.moveTo(-27, 0);
+    context.bezierCurveTo(-24, -14, -12, -22, 1, -21);
+    context.bezierCurveTo(13, -20, 22, -13, 30, -5);
+    context.quadraticCurveTo(35, 0, 30, 5);
+    context.bezierCurveTo(22, 13, 13, 20, 1, 21);
+    context.bezierCurveTo(-12, 22, -24, 14, -27, 0);
+    context.closePath();
+  }
+
   function drawHead(now) {
     const forwardX = Math.cos(angle);
     const forwardY = Math.sin(angle);
@@ -113,110 +213,133 @@
     headGradient.addColorStop(1, "#b84470");
     context.shadowColor = "rgba(255, 120, 151, .48)";
     context.shadowBlur = 16;
-    context.moveTo(-27, 0);
-    context.bezierCurveTo(-24, -14, -12, -22, 1, -21);
-    context.bezierCurveTo(13, -20, 22, -13, 30, -5);
-    context.quadraticCurveTo(35, 0, 30, 5);
-    context.bezierCurveTo(22, 13, 13, 20, 1, 21);
-    context.bezierCurveTo(-12, 22, -24, 14, -27, 0);
-    context.closePath();
+    traceHeadShape();
     context.fillStyle = headGradient;
     context.fill();
     context.lineWidth = 1.5;
     context.strokeStyle = "rgba(255, 231, 210, .9)";
     context.stroke();
 
-    const snoutGradient = context.createRadialGradient(17, -4, 1, 19, 1, 17);
-    snoutGradient.addColorStop(0, "#fff0d5");
-    snoutGradient.addColorStop(.58, "#ffc3a0");
-    snoutGradient.addColorStop(1, "#e47788");
-    context.beginPath();
-    context.ellipse(18, 1, 14, 9.5, 0, 0, Math.PI * 2);
-    context.fillStyle = snoutGradient;
-    context.fill();
-    context.strokeStyle = "rgba(255, 229, 208, .72)";
-    context.lineWidth = .9;
-    context.stroke();
-    context.beginPath();
-    context.ellipse(1, -11, 16, 5, -.12, Math.PI * 1.05, Math.PI * 1.95);
-    context.fillStyle = "rgba(255, 242, 222, .32)";
-    context.fill();
-
-    for (const [spotX, spotY, radius] of [
-      [-17, -11, 3.1], [-9, -16, 2.5], [-5, -12, 1.8], [-17, 0, 2]
-    ]) {
-      const spotGradient = context.createRadialGradient(
-        spotX - radius * .35,
-        spotY - radius * .4,
-        .2,
-        spotX,
-        spotY,
-        radius
+    if (faceImage) {
+      context.save();
+      context.beginPath();
+      traceHeadShape();
+      context.clip();
+      const imageScale = Math.max(62 / faceImage.naturalWidth, 44 / faceImage.naturalHeight);
+      const imageWidth = faceImage.naturalWidth * imageScale;
+      const imageHeight = faceImage.naturalHeight * imageScale;
+      context.drawImage(
+        faceImage,
+        -27 + (62 - imageWidth) / 2,
+        -22 + (44 - imageHeight) / 2,
+        imageWidth,
+        imageHeight
       );
-      spotGradient.addColorStop(0, "rgba(255, 223, 201, .9)");
-      spotGradient.addColorStop(1, "rgba(225, 92, 130, .76)");
-      context.beginPath();
-      context.arc(spotX, spotY, radius, 0, Math.PI * 2);
-      context.fillStyle = spotGradient;
-      context.fill();
-    }
-
-    for (const side of [-1, 1]) {
-      const eyeX = 1;
-      const eyeY = side * 9.5;
-      context.shadowColor = "rgba(76, 30, 45, .26)";
+      context.restore();
+      traceHeadShape();
+      context.lineWidth = 1.8;
+      context.strokeStyle = "rgba(255, 238, 222, .94)";
+      context.shadowColor = "rgba(255, 118, 164, .6)";
       context.shadowBlur = 4;
-      context.shadowOffsetY = 1.2;
-      context.beginPath();
-      context.ellipse(eyeX, eyeY, 7.3, 8.1, 0, 0, Math.PI * 2);
-      context.fillStyle = "rgba(98, 42, 59, .54)";
-      context.fill();
+      context.stroke();
       context.shadowBlur = 0;
-      context.shadowOffsetY = 0;
       context.beginPath();
-      context.ellipse(eyeX + .5, eyeY, 5.7, 6.7, 0, 0, Math.PI * 2);
-      context.fillStyle = "#fff6e8";
+      context.ellipse(0, -13, 15, 4, -.12, Math.PI * 1.05, Math.PI * 1.95);
+      context.fillStyle = "rgba(255, 249, 235, .2)";
       context.fill();
+    } else {
+      const snoutGradient = context.createRadialGradient(17, -4, 1, 19, 1, 17);
+      snoutGradient.addColorStop(0, "#fff0d5");
+      snoutGradient.addColorStop(.58, "#ffc3a0");
+      snoutGradient.addColorStop(1, "#e47788");
       context.beginPath();
-      context.ellipse(eyeX + 1.5, eyeY, 3.7, 5.3, 0, 0, Math.PI * 2);
-      context.fillStyle = "#d87938";
+      context.ellipse(18, 1, 14, 9.5, 0, 0, Math.PI * 2);
+      context.fillStyle = snoutGradient;
       context.fill();
-      context.beginPath();
-      context.ellipse(eyeX + 2, eyeY, 1.25, 4.1, 0, 0, Math.PI * 2);
-      context.fillStyle = "#24161a";
-      context.fill();
-      context.beginPath();
-      context.ellipse(eyeX + 2.5, eyeY - 2.5, 1.25, 1.8, -.25, 0, Math.PI * 2);
-      context.fillStyle = "#fffefa";
-      context.fill();
-      context.beginPath();
-      context.moveTo(eyeX - 6, eyeY - 1);
-      context.quadraticCurveTo(eyeX, eyeY - 9, eyeX + 7, eyeY - 1);
-      context.strokeStyle = "rgba(130, 53, 75, .74)";
-      context.lineWidth = 1.3;
+      context.strokeStyle = "rgba(255, 229, 208, .72)";
+      context.lineWidth = .9;
       context.stroke();
       context.beginPath();
-      context.arc(eyeX - 1.4, eyeY + 3, .7, 0, Math.PI * 2);
-      context.fillStyle = "rgba(255,255,255,.8)";
+      context.ellipse(1, -11, 16, 5, -.12, Math.PI * 1.05, Math.PI * 1.95);
+      context.fillStyle = "rgba(255, 242, 222, .32)";
+      context.fill();
+
+      for (const [spotX, spotY, radius] of [
+        [-17, -11, 3.1], [-9, -16, 2.5], [-5, -12, 1.8], [-17, 0, 2]
+      ]) {
+        const spotGradient = context.createRadialGradient(
+          spotX - radius * .35,
+          spotY - radius * .4,
+          .2,
+          spotX,
+          spotY,
+          radius
+        );
+        spotGradient.addColorStop(0, "rgba(255, 223, 201, .9)");
+        spotGradient.addColorStop(1, "rgba(225, 92, 130, .76)");
+        context.beginPath();
+        context.arc(spotX, spotY, radius, 0, Math.PI * 2);
+        context.fillStyle = spotGradient;
+        context.fill();
+      }
+
+      for (const side of [-1, 1]) {
+        const eyeX = 1;
+        const eyeY = side * 9.5;
+        context.shadowColor = "rgba(76, 30, 45, .26)";
+        context.shadowBlur = 4;
+        context.shadowOffsetY = 1.2;
+        context.beginPath();
+        context.ellipse(eyeX, eyeY, 7.3, 8.1, 0, 0, Math.PI * 2);
+        context.fillStyle = "rgba(98, 42, 59, .54)";
+        context.fill();
+        context.shadowBlur = 0;
+        context.shadowOffsetY = 0;
+        context.beginPath();
+        context.ellipse(eyeX + .5, eyeY, 5.7, 6.7, 0, 0, Math.PI * 2);
+        context.fillStyle = "#fff6e8";
+        context.fill();
+        context.beginPath();
+        context.ellipse(eyeX + 1.5, eyeY, 3.7, 5.3, 0, 0, Math.PI * 2);
+        context.fillStyle = "#d87938";
+        context.fill();
+        context.beginPath();
+        context.ellipse(eyeX + 2, eyeY, 1.25, 4.1, 0, 0, Math.PI * 2);
+        context.fillStyle = "#24161a";
+        context.fill();
+        context.beginPath();
+        context.ellipse(eyeX + 2.5, eyeY - 2.5, 1.25, 1.8, -.25, 0, Math.PI * 2);
+        context.fillStyle = "#fffefa";
+        context.fill();
+        context.beginPath();
+        context.moveTo(eyeX - 6, eyeY - 1);
+        context.quadraticCurveTo(eyeX, eyeY - 9, eyeX + 7, eyeY - 1);
+        context.strokeStyle = "rgba(130, 53, 75, .74)";
+        context.lineWidth = 1.3;
+        context.stroke();
+        context.beginPath();
+        context.arc(eyeX - 1.4, eyeY + 3, .7, 0, Math.PI * 2);
+        context.fillStyle = "rgba(255,255,255,.8)";
+        context.fill();
+      }
+
+      context.beginPath();
+      context.ellipse(28, -3.2, 1.15, 1.8, -.25, 0, Math.PI * 2);
+      context.ellipse(28, 3.2, 1.15, 1.8, .25, 0, Math.PI * 2);
+      context.fillStyle = "#9d405b";
+      context.fill();
+      context.beginPath();
+      context.moveTo(12, 11);
+      context.quadraticCurveTo(20, 15, 25, 8);
+      context.strokeStyle = "#914751";
+      context.lineWidth = 1.2;
+      context.lineCap = "round";
+      context.stroke();
+      context.beginPath();
+      context.arc(30, 0, 1.3, 0, Math.PI * 2);
+      context.fillStyle = "#fff2d6";
       context.fill();
     }
-
-    context.beginPath();
-    context.ellipse(28, -3.2, 1.15, 1.8, -.25, 0, Math.PI * 2);
-    context.ellipse(28, 3.2, 1.15, 1.8, .25, 0, Math.PI * 2);
-    context.fillStyle = "#9d405b";
-    context.fill();
-    context.beginPath();
-    context.moveTo(12, 11);
-    context.quadraticCurveTo(20, 15, 25, 8);
-    context.strokeStyle = "#914751";
-    context.lineWidth = 1.2;
-    context.lineCap = "round";
-    context.stroke();
-    context.beginPath();
-    context.arc(30, 0, 1.3, 0, Math.PI * 2);
-    context.fillStyle = "#fff2d6";
-    context.fill();
 
     const tonguePulse = (Math.sin(now * .0018) + 1) / 2;
     if (tonguePulse > .9) {
