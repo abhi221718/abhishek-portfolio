@@ -353,7 +353,17 @@ a { color: inherit; text-decoration: none; }
   text-align: center;
 }
 .profile-caption small { text-transform: uppercase; letter-spacing: 2px; font-size: 9px; }
-.profile-caption strong { font: 800 clamp(38px, 5vw, 64px)/.9 "Manrope"; letter-spacing: -3px; }
+.profile-caption strong {
+  font: 800 clamp(38px, 5vw, 64px)/.9 "Manrope";
+  letter-spacing: -3px;
+  color: #a26bff;
+  background: linear-gradient(110deg, #6ce8ff 0%, #a879ff 48%, #ff75b5 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px rgba(43, 20, 78, .7);
+  text-shadow: 0 2px 0 #58269a, 0 4px 0 #37145f, 0 7px 10px rgba(0, 0, 0, .65);
+}
 .profile-arrow {
   position: absolute;
   left: 50%;
