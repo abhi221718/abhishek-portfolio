@@ -85,12 +85,18 @@
         URL.revokeObjectURL(objectUrl);
         return;
       }
+      const emojiFace = createEmojiFace(image);
+      if (!emojiFace) {
+        URL.revokeObjectURL(objectUrl);
+        faceStatus.textContent = "Could not create an emoji-style face.";
+        return;
+      }
       if (faceObjectUrl) URL.revokeObjectURL(faceObjectUrl);
       faceObjectUrl = objectUrl;
-      faceImage = image;
+      faceImage = emojiFace;
       addFaceButton.textContent = "Change face";
       removeFaceButton.hidden = false;
-      faceStatus.textContent = "Face added for this visit.";
+      faceStatus.textContent = "Emoji-style face added for this visit.";
       requestDraw();
     });
     image.addEventListener("error", () => {
@@ -196,6 +202,67 @@
     context.closePath();
   }
 
+  function createEmojiFace(image) {
+    const size = 128;
+    const faceCanvas = document.createElement("canvas");
+    faceCanvas.width = size;
+    faceCanvas.height = size;
+    const faceContext = faceCanvas.getContext("2d", { willReadFrequently: true });
+    if (!faceContext) return null;
+
+    let cropSize = Math.min(image.naturalWidth, image.naturalHeight);
+    let cropX = (image.naturalWidth - cropSize) / 2;
+    let cropY = (image.naturalHeight - cropSize) / 2;
+    if (image.naturalHeight > image.naturalWidth * 1.4) {
+      cropSize = image.naturalWidth * .58;
+      cropX = (image.naturalWidth - cropSize) / 2;
+      cropY = Math.min(image.naturalHeight - cropSize, image.naturalHeight * .13);
+    }
+
+    faceContext.filter = "saturate(1.5) contrast(1.12)";
+    faceContext.drawImage(
+      image,
+      cropX,
+      cropY,
+      cropSize,
+      cropSize,
+      0,
+      0,
+      size,
+      size
+    );
+    faceContext.filter = "none";
+
+    const imageData = faceContext.getImageData(0, 0, size, size);
+    const sourcePixels = new Uint8ClampedArray(imageData.data);
+    const luminance = (x, y) => {
+      const index = (y * size + x) * 4;
+      return sourcePixels[index] * .2126
+        + sourcePixels[index + 1] * .7152
+        + sourcePixels[index + 2] * .0722;
+    };
+    const colorStep = 255 / 6;
+
+    for (let y = 0; y < size; y += 1) {
+      for (let x = 0; x < size; x += 1) {
+        const index = (y * size + x) * 4;
+        const edge = x > 0 && x < size - 1 && y > 0 && y < size - 1
+          ? Math.abs(luminance(x + 1, y) - luminance(x - 1, y))
+            + Math.abs(luminance(x, y + 1) - luminance(x, y - 1))
+          : 0;
+        const outline = 1 - Math.min(1, Math.max(0, (edge - 48) / 150)) * .55;
+
+        for (let channel = 0; channel < 3; channel += 1) {
+          const shaded = imageData.data[index + channel] * outline;
+          imageData.data[index + channel] = Math.round(shaded / colorStep) * colorStep;
+        }
+      }
+    }
+
+    faceContext.putImageData(imageData, 0, 0);
+    return faceCanvas;
+  }
+
   function drawHead(now) {
     const forwardX = Math.cos(angle);
     const forwardY = Math.sin(angle);
@@ -225,9 +292,9 @@
       context.beginPath();
       traceHeadShape();
       context.clip();
-      const imageScale = Math.max(62 / faceImage.naturalWidth, 44 / faceImage.naturalHeight);
-      const imageWidth = faceImage.naturalWidth * imageScale;
-      const imageHeight = faceImage.naturalHeight * imageScale;
+      const imageScale = Math.max(62 / faceImage.width, 44 / faceImage.height);
+      const imageWidth = faceImage.width * imageScale;
+      const imageHeight = faceImage.height * imageScale;
       context.drawImage(
         faceImage,
         -27 + (62 - imageWidth) / 2,
