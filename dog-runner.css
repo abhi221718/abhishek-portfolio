@@ -1,0 +1,52 @@
+.dog-runner {
+  position: fixed;
+  z-index: 9998;
+  top: 0;
+  left: 0;
+  width: 92px;
+  height: 66px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 7px 8px rgba(0, 0, 0, .3));
+  transition: opacity .25s ease;
+}
+.dog-runner.is-running { opacity: 1; visibility: visible; }
+.dog-runner__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: scaleX(var(--dog-direction, 1));
+}
+.dog-runner__body { transform-box: fill-box; transform-origin: center; animation: dog-body-bounce .28s ease-in-out infinite alternate; }
+.dog-runner__head { transform-box: fill-box; transform-origin: 12% 70%; animation: dog-head-bob .28s ease-in-out infinite alternate; }
+.dog-runner__tail { transform-box: fill-box; transform-origin: 100% 70%; animation: dog-tail-wag .22s ease-in-out infinite alternate; }
+.dog-runner__leg { transform-box: fill-box; transform-origin: top center; }
+.dog-runner__leg--rear-a, .dog-runner__leg--front-b { animation: dog-leg-run .24s ease-in-out infinite alternate; }
+.dog-runner__leg--rear-b, .dog-runner__leg--front-a { animation: dog-leg-run .24s ease-in-out infinite alternate-reverse; }
+
+@keyframes dog-body-bounce {
+  to { transform: translateY(-2px) rotate(-1deg); }
+}
+@keyframes dog-head-bob {
+  to { transform: translateY(-2px) rotate(2deg); }
+}
+@keyframes dog-tail-wag {
+  to { transform: rotate(22deg); }
+}
+@keyframes dog-leg-run {
+  to { transform: rotate(28deg) translateY(-2px); }
+}
+
+@media (max-width: 520px) {
+  .dog-runner { width: 76px; height: 55px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dog-runner__body,
+  .dog-runner__head,
+  .dog-runner__tail,
+  .dog-runner__leg { animation: none; }
+}

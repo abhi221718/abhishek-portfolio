@@ -8,6 +8,7 @@
     <title>Abhishek Sharma — Designer & Developer</title>
     <link rel="stylesheet" href="styles.css?v=profile-sides-glow-1" />
     <link rel="stylesheet" href="snake-cursor.css?v=1" />
+    <link rel="stylesheet" href="dog-runner.css?v=1" />
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -306,6 +307,63 @@
       </section>
     </main>
 
+    <div class="dog-runner" aria-hidden="true">
+      <svg class="dog-runner__art" viewBox="0 0 120 82">
+        <defs>
+          <linearGradient id="dog-fur" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffe2b7" />
+            <stop offset=".48" stop-color="#d89a5d" />
+            <stop offset="1" stop-color="#9d593c" />
+          </linearGradient>
+          <linearGradient id="dog-muzzle" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff3dc" />
+            <stop offset="1" stop-color="#e9c79e" />
+          </linearGradient>
+          <radialGradient id="dog-highlight" cx=".35" cy=".25">
+            <stop offset="0" stop-color="#fff9e9" stop-opacity=".85" />
+            <stop offset="1" stop-color="#fff9e9" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <g class="dog-runner__tail">
+          <path d="M28 42C15 39 9 31 12 22c2-6 7-8 12-6-4 4-4 9 0 13 3 3 6 5 10 5" fill="none" stroke="#a86143" stroke-width="8" stroke-linecap="round" />
+          <path d="M17 25c1-3 3-5 6-5" fill="none" stroke="#f1c48f" stroke-width="2" stroke-linecap="round" />
+        </g>
+        <g class="dog-runner__leg dog-runner__leg--rear-a">
+          <path d="M39 49c-2 7-5 11-5 17" fill="none" stroke="#a86143" stroke-width="8" stroke-linecap="round" />
+          <path d="M34 66h8" fill="none" stroke="#f5d4a9" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <g class="dog-runner__leg dog-runner__leg--rear-b">
+          <path d="M54 50c2 6 1 11 3 16" fill="none" stroke="#bb794d" stroke-width="8" stroke-linecap="round" />
+          <path d="M57 66h8" fill="none" stroke="#f5d4a9" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <g class="dog-runner__body">
+          <path d="M24 43c0-12 10-20 27-21l17 1c11 1 18 8 19 18l-3 12c-8 8-20 11-34 10-16-1-25-7-26-20Z" fill="url(#dog-fur)" stroke="#8b503b" stroke-width="1.5" />
+          <path d="M37 48c7 5 20 7 32 4-3 7-10 10-19 9-7-1-12-5-13-13Z" fill="url(#dog-muzzle)" opacity=".92" />
+          <ellipse cx="46" cy="31" rx="22" ry="9" fill="url(#dog-highlight)" />
+        </g>
+        <g class="dog-runner__leg dog-runner__leg--front-a">
+          <path d="M70 48c-1 7 2 12 1 18" fill="none" stroke="#b8774b" stroke-width="8" stroke-linecap="round" />
+          <path d="M71 66h8" fill="none" stroke="#ffe0b5" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <g class="dog-runner__leg dog-runner__leg--front-b">
+          <path d="M81 45c4 7 7 12 8 20" fill="none" stroke="#9e6042" stroke-width="8" stroke-linecap="round" />
+          <path d="M86 66h8" fill="none" stroke="#ffe0b5" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <g class="dog-runner__head">
+          <path d="M78 26c2-11 13-16 23-10 6 4 8 11 6 19l8 5c3 2 2 6-2 8l-13 3c-10 0-19-4-23-12Z" fill="url(#dog-fur)" stroke="#8b503b" stroke-width="1.5" />
+          <path d="M83 20c-5-11-3-16 1-17 8 3 12 9 12 16Z" fill="#9b6045" stroke="#784530" stroke-width="1.2" />
+          <path d="M100 35c8-4 16 0 17 5-2 5-8 7-16 5-5-2-7-6-1-10Z" fill="url(#dog-muzzle)" />
+          <ellipse cx="92" cy="27" rx="2.3" ry="2.8" fill="#30201b" />
+          <circle cx="92.8" cy="26.2" r=".75" fill="#fff8e6" />
+          <ellipse cx="115" cy="37" rx="3.1" ry="2.3" fill="#392522" />
+          <path d="M104 45c3 2 7 2 10 0" fill="none" stroke="#855443" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M78 31c4 4 5 8 5 12" fill="none" stroke="#e45f68" stroke-width="4" />
+          <circle cx="80" cy="39" r="2" fill="#ffe59c" />
+          <ellipse cx="102" cy="20" rx="7" ry="4" fill="url(#dog-highlight)" />
+        </g>
+      </svg>
+    </div>
+
     <dialog class="conversation-slide" id="conversation-slide" aria-labelledby="conversation-title">
       <button class="conversation-close" type="button" aria-label="Close contact slide">×</button>
       <p>THE NEXT STEP</p>
@@ -349,7 +407,8 @@
         <a href="#" aria-label="GitHub">GitHub</a>
       </div>
     </footer>
-    <script src="snake-cursor.js?v=5"></script>
+    <script src="dog-runner.js?v=1"></script>
+    <script src="snake-cursor.js?v=6"></script>
     <script src="script.js?v=10"></script>
   </body>
 </html>

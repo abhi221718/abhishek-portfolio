@@ -71,6 +71,7 @@
     active = false;
     canvas.classList.remove("is-visible", "is-text-entry");
     root.classList.remove("snake-cursor-enabled");
+    window.dispatchEvent(new CustomEvent("portfolio:snake-leave"));
     requestDraw();
   }
 
@@ -218,6 +219,15 @@
         y: point.y + (tangentX / length) * wave
       };
     });
+
+    window.dispatchEvent(new CustomEvent("portfolio:snake-frame", {
+      detail: {
+        points: [
+          { x: target.x - Math.cos(angle) * 22, y: target.y - Math.sin(angle) * 22 },
+          ...renderedPoints
+        ]
+      }
+    }));
 
     context.lineCap = "round";
     context.lineJoin = "round";
