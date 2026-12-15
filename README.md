@@ -3,7 +3,7 @@
 ## Run locally
 
 1. Install Node.js 20 or newer.
-2. Copy `.env.example` to `.env` and add a private Gemini API key.
+2. Optional: copy `.env.example` to `.env` and add a private Gemini API key to enable AI chat. The rest of the site runs without it.
 3. Run `npm start`, then open `http://127.0.0.1:4173`.
 
 Create a Gemini API key at <https://aistudio.google.com/apikey>. Never put the key in frontend files or commit `.env`.
