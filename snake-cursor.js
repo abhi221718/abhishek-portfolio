@@ -320,11 +320,11 @@
       context.beginPath();
       context.moveTo(start.x, start.y);
       context.lineTo(end.x, end.y);
-      context.lineWidth = bodyWidth + 1.2;
+      context.lineWidth = bodyWidth + 1.6;
       context.strokeStyle = "rgba(112, 42, 69, .72)";
-      context.shadowColor = "rgba(104, 35, 58, .42)";
-      context.shadowBlur = 5;
-      context.shadowOffsetY = 2;
+      context.shadowColor = "rgba(255, 104, 165, .38)";
+      context.shadowBlur = 2.5 + taper * 1.6;
+      context.shadowOffsetY = 1.4;
       context.stroke();
 
       context.beginPath();
@@ -341,7 +341,8 @@
       context.lineTo(end.x + normalX * bodyWidth * .2, end.y + normalY * bodyWidth * .2);
       context.lineWidth = Math.max(.7, bodyWidth * .38);
       context.strokeStyle = "#f8d6b7";
-      context.shadowBlur = 2;
+      context.shadowColor = "rgba(255, 231, 207, .38)";
+      context.shadowBlur = 1.6;
       context.shadowOffsetY = 0;
       context.stroke();
 
@@ -349,8 +350,12 @@
       context.moveTo(start.x - normalX * bodyWidth * .3, start.y - normalY * bodyWidth * .3);
       context.lineTo(end.x - normalX * bodyWidth * .3, end.y - normalY * bodyWidth * .3);
       context.lineWidth = Math.max(.5, bodyWidth * .13);
-      context.strokeStyle = "rgba(255, 237, 220, .78)";
+      const shine = .62 + (Math.sin(now * .0025 - index * .55) + 1) * .1;
+      context.strokeStyle = `rgba(255, 246, 230, ${shine})`;
+      context.shadowColor = "rgba(255, 223, 194, .46)";
+      context.shadowBlur = 1.5;
       context.stroke();
+      context.shadowBlur = 0;
     }
 
     for (let index = 3; index < renderedPoints.length - 2; index += 4) {
@@ -367,6 +372,12 @@
       context.beginPath();
       context.ellipse(0, -4, 2.4, 1.3, 0, 0, Math.PI * 2);
       context.strokeStyle = "rgba(159, 63, 83, .48)";
+      context.lineWidth = .55;
+      context.stroke();
+      context.beginPath();
+      context.moveTo(-1.4, -4.7);
+      context.quadraticCurveTo(0, -6, 1.5, -4.6);
+      context.strokeStyle = "rgba(255, 244, 224, .62)";
       context.lineWidth = .55;
       context.stroke();
       context.beginPath();
