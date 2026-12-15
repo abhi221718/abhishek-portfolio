@@ -1,8 +1,8 @@
-const CACHE_NAME = "abhishek-portfolio-v13";
+const CACHE_NAME = "abhishek-portfolio-v14";
 const APP_FILES = [
   "./",
   "./index.html",
-  "./styles.css?v=3ba39b4",
+  "./styles.css?v=profile-sides-glow-1",
   "./script.js?v=10",
   "./assets/abhishek-sharma.png",
   "./assets/pg-life/1d4f0757fdb86d5f.jpg",
