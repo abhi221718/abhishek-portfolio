@@ -7,10 +7,21 @@
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const snakePoints = [];
+  const behaviorCycle = [
+    { state: "sniffing", duration: 2200 },
+    { state: "sitting", duration: 3600 },
+    { state: "panting", duration: 3200 },
+    { state: "sleeping", duration: 6500 },
+    { state: "sniffing", duration: 1800 },
+    { state: "running", duration: 9500 }
+  ];
   let heroVisible = false;
   let active = false;
   let initialized = false;
   let frame = 0;
+  let behaviorTimer = 0;
+  let behaviorIndex = -1;
+  let state = "running";
   let lastFrame = 0;
   let x = -100;
   let y = 0;
@@ -24,14 +35,27 @@
     else if (!shouldRun && active) stop();
   }
 
+  function getBaseline(now) {
+    const heroBounds = hero.getBoundingClientRect();
+    const laneY = heroBounds.top + heroBounds.height * .81
+      + Math.sin(now * .002) * Math.min(12, window.innerHeight * .018);
+    return Math.max(
+      runner.offsetHeight * .5 + 8,
+      Math.min(window.innerHeight - runner.offsetHeight * .5 - 20, laneY)
+    );
+  }
+
   function start() {
     active = true;
     if (!initialized) {
       x = reducedMotion ? window.innerWidth * .5 : -runner.offsetWidth;
-      y = window.innerHeight * .74;
+      y = getBaseline(performance.now());
       initialized = true;
     }
     runner.classList.add("is-running");
+    behaviorIndex = -1;
+    setState("running");
+    scheduleBehavior(8500);
     lastFrame = performance.now();
     if (!document.hidden) frame = window.requestAnimationFrame(tick);
   }
@@ -41,6 +65,33 @@
     runner.classList.remove("is-running");
     if (frame) window.cancelAnimationFrame(frame);
     frame = 0;
+    window.clearTimeout(behaviorTimer);
+    behaviorTimer = 0;
+  }
+
+  function setState(nextState) {
+    state = nextState;
+    runner.dataset.state = nextState;
+  }
+
+  function scheduleBehavior(delay) {
+    window.clearTimeout(behaviorTimer);
+    behaviorTimer = window.setTimeout(advanceBehavior, delay);
+  }
+
+  function advanceBehavior() {
+    behaviorTimer = 0;
+    const nearest = findNearestSnakePoint();
+    if (nearest && nearest.distance < 190) {
+      setState("running");
+      scheduleBehavior(1400);
+      return;
+    }
+
+    behaviorIndex = (behaviorIndex + 1) % behaviorCycle.length;
+    const behavior = behaviorCycle[behaviorIndex];
+    setState(behavior.state);
+    scheduleBehavior(behavior.duration);
   }
 
   function findNearestSnakePoint() {
@@ -110,8 +161,15 @@
 
     const elapsed = Math.min((now - lastFrame) / 1000, .04);
     lastFrame = now;
-    const speed = reducedMotion ? 0 : Math.max(100, Math.min(175, window.innerWidth * .22));
-    const velocity = moveAwayFromSnake(findNearestSnakePoint(), speed);
+    const nearest = findNearestSnakePoint();
+    if (nearest && nearest.distance < 190 && state !== "running") {
+      setState("running");
+      scheduleBehavior(1400);
+    }
+    const speed = reducedMotion || state !== "running"
+      ? 0
+      : Math.max(100, Math.min(175, window.innerWidth * .22));
+    const velocity = moveAwayFromSnake(nearest, speed);
     const velocityLength = Math.hypot(velocity.x, velocity.y) || 1;
     const maxSpeed = speed * 2.2;
     const velocityScale = Math.min(1, maxSpeed / velocityLength);
@@ -122,7 +180,7 @@
     x += velocityX * elapsed;
     y += velocityY * elapsed;
 
-    const baseline = window.innerHeight * .74 + Math.sin(now * .002) * Math.min(22, window.innerHeight * .035);
+    const baseline = getBaseline(now);
     y += (baseline - y) * Math.min(1, elapsed * 1.2);
     y = Math.max(45, Math.min(window.innerHeight - 48, y));
 

@@ -8,7 +8,7 @@
     <title>Abhishek Sharma — Designer & Developer</title>
     <link rel="stylesheet" href="styles.css?v=profile-sides-glow-1" />
     <link rel="stylesheet" href="snake-cursor.css?v=1" />
-    <link rel="stylesheet" href="dog-runner.css?v=1" />
+    <link rel="stylesheet" href="dog-runner.css?v=2" />
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -353,13 +353,24 @@
           <path d="M78 26c2-11 13-16 23-10 6 4 8 11 6 19l8 5c3 2 2 6-2 8l-13 3c-10 0-19-4-23-12Z" fill="url(#dog-fur)" stroke="#8b503b" stroke-width="1.5" />
           <path d="M83 20c-5-11-3-16 1-17 8 3 12 9 12 16Z" fill="#9b6045" stroke="#784530" stroke-width="1.2" />
           <path d="M100 35c8-4 16 0 17 5-2 5-8 7-16 5-5-2-7-6-1-10Z" fill="url(#dog-muzzle)" />
-          <ellipse cx="92" cy="27" rx="2.3" ry="2.8" fill="#30201b" />
-          <circle cx="92.8" cy="26.2" r=".75" fill="#fff8e6" />
+          <g class="dog-runner__eye-open">
+            <ellipse cx="92" cy="27" rx="2.3" ry="2.8" fill="#30201b" />
+            <circle cx="92.8" cy="26.2" r=".75" fill="#fff8e6" />
+          </g>
+          <path class="dog-runner__eye-closed" d="M89.5 28q2.5 2.2 5 0" fill="none" stroke="#493029" stroke-width="1.5" stroke-linecap="round" />
           <ellipse cx="115" cy="37" rx="3.1" ry="2.3" fill="#392522" />
           <path d="M104 45c3 2 7 2 10 0" fill="none" stroke="#855443" stroke-width="1.2" stroke-linecap="round" />
+          <path class="dog-runner__tongue" d="M105 44c2 2 6 2 8 0l-.5 7c-.2 4-5.8 4-6.2 0Z" fill="#ec6576" stroke="#ba465c" stroke-width=".8" />
           <path d="M78 31c4 4 5 8 5 12" fill="none" stroke="#e45f68" stroke-width="4" />
           <circle cx="80" cy="39" r="2" fill="#ffe59c" />
           <ellipse cx="102" cy="20" rx="7" ry="4" fill="url(#dog-highlight)" />
+        </g>
+        <g class="dog-runner__sniff-trails" fill="none" stroke="#fff0d9" stroke-width="1.5" stroke-linecap="round">
+          <path d="M117 30q3-2 4 0M118 34q3-1 4 1" />
+        </g>
+        <g class="dog-runner__sleep-marks" fill="#fff0d9" font-family="system-ui, sans-serif" font-weight="700">
+          <text x="85" y="14" font-size="11">z</text>
+          <text x="98" y="7" font-size="8">z</text>
         </g>
       </svg>
     </div>
@@ -407,7 +418,7 @@
         <a href="#" aria-label="GitHub">GitHub</a>
       </div>
     </footer>
-    <script src="dog-runner.js?v=1"></script>
+    <script src="dog-runner.js?v=2"></script>
     <script src="snake-cursor.js?v=6"></script>
     <script src="script.js?v=10"></script>
   </body>

@@ -26,6 +26,46 @@
 .dog-runner__leg { transform-box: fill-box; transform-origin: top center; }
 .dog-runner__leg--rear-a, .dog-runner__leg--front-b { animation: dog-leg-run .24s ease-in-out infinite alternate; }
 .dog-runner__leg--rear-b, .dog-runner__leg--front-a { animation: dog-leg-run .24s ease-in-out infinite alternate-reverse; }
+.dog-runner__eye-open { transform-box: fill-box; transform-origin: center; animation: dog-blink 4.4s infinite; }
+.dog-runner__eye-closed,
+.dog-runner__tongue,
+.dog-runner__sniff-trails,
+.dog-runner__sleep-marks { opacity: 0; }
+.dog-runner__tongue { transform-box: fill-box; transform-origin: top center; }
+.dog-runner__sleep-marks { transform-box: fill-box; transform-origin: center; }
+
+.dog-runner:not([data-state="running"]) .dog-runner__leg,
+.dog-runner:not([data-state="running"]) .dog-runner__body { animation: none; }
+.dog-runner:not([data-state="running"]) .dog-runner__tail { animation: dog-tail-rest .8s ease-in-out infinite alternate; }
+.dog-runner:not([data-state="running"]) .dog-runner__head { animation: none; }
+
+.dog-runner[data-state="sniffing"] .dog-runner__head { animation: dog-sniff 1.1s ease-in-out infinite; }
+.dog-runner[data-state="sniffing"] .dog-runner__sniff-trails { animation: dog-sniff-trails .8s ease-in-out infinite; }
+
+.dog-runner[data-state="sitting"] .dog-runner__body,
+.dog-runner[data-state="panting"] .dog-runner__body { transform: translateY(3px) rotate(-5deg); }
+.dog-runner[data-state="sitting"] .dog-runner__leg--rear-a,
+.dog-runner[data-state="panting"] .dog-runner__leg--rear-a { transform: rotate(-48deg) translate(2px, 2px); }
+.dog-runner[data-state="sitting"] .dog-runner__leg--rear-b,
+.dog-runner[data-state="panting"] .dog-runner__leg--rear-b { transform: rotate(-34deg) translate(1px, 1px); }
+.dog-runner[data-state="sitting"] .dog-runner__leg--front-a,
+.dog-runner[data-state="panting"] .dog-runner__leg--front-a { transform: rotate(7deg); }
+.dog-runner[data-state="sitting"] .dog-runner__head,
+.dog-runner[data-state="panting"] .dog-runner__head { transform: translateY(-2px) rotate(-3deg); }
+.dog-runner[data-state="panting"] .dog-runner__tongue { opacity: 1; animation: dog-pant .32s ease-in-out infinite alternate; }
+
+.dog-runner[data-state="sleeping"] .dog-runner__body { transform: translateY(8px) scaleY(.86); animation: dog-breathe 1.8s ease-in-out infinite alternate; }
+.dog-runner[data-state="sleeping"] .dog-runner__head { transform: translateY(5px) rotate(7deg); }
+.dog-runner[data-state="sleeping"] .dog-runner__leg--rear-a { transform: rotate(-30deg) translate(2px, 3px); }
+.dog-runner[data-state="sleeping"] .dog-runner__leg--rear-b { transform: rotate(-18deg) translate(2px, 3px); }
+.dog-runner[data-state="sleeping"] .dog-runner__leg--front-a { transform: translateY(3px) rotate(-7deg); }
+.dog-runner[data-state="sleeping"] .dog-runner__leg--front-b { transform: translateY(3px) rotate(9deg); }
+.dog-runner[data-state="sleeping"] .dog-runner__tail { animation: none; }
+.dog-runner[data-state="sleeping"] .dog-runner__eye-open { opacity: 0; animation: none; }
+.dog-runner[data-state="sleeping"] .dog-runner__eye-closed,
+.dog-runner[data-state="sleeping"] .dog-runner__sleep-marks { opacity: 1; }
+.dog-runner[data-state="sleeping"] .dog-runner__sleep-marks { animation: dog-sleep-z 1.8s ease-in-out infinite; }
+.dog-runner[data-state="sleeping"] .dog-runner__tongue { opacity: .9; animation: dog-sleep-tongue 1.8s ease-in-out infinite alternate; }
 
 @keyframes dog-body-bounce {
   to { transform: translateY(-2px) rotate(-1deg); }
@@ -39,6 +79,34 @@
 @keyframes dog-leg-run {
   to { transform: rotate(28deg) translateY(-2px); }
 }
+@keyframes dog-blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  95%, 97% { transform: scaleY(.08); }
+}
+@keyframes dog-tail-rest {
+  to { transform: rotate(9deg); }
+}
+@keyframes dog-sniff {
+  50% { transform: translateY(2px) rotate(7deg); }
+}
+@keyframes dog-sniff-trails {
+  0%, 100% { opacity: 0; transform: translateX(0); }
+  50% { opacity: .8; transform: translateX(2px); }
+}
+@keyframes dog-pant {
+  to { transform: translateY(3px) scaleY(1.12); }
+}
+@keyframes dog-breathe {
+  to { transform: translateY(8px) scaleY(.9); }
+}
+@keyframes dog-sleep-tongue {
+  to { transform: translateY(2px); }
+}
+@keyframes dog-sleep-z {
+  0% { opacity: 0; transform: translateY(5px) scale(.8); }
+  35%, 75% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-8px) scale(1.08); }
+}
 
 @media (max-width: 520px) {
   .dog-runner { width: 76px; height: 55px; }
@@ -48,5 +116,9 @@
   .dog-runner__body,
   .dog-runner__head,
   .dog-runner__tail,
-  .dog-runner__leg { animation: none; }
+  .dog-runner__leg,
+  .dog-runner__eye-open,
+  .dog-runner__sniff-trails,
+  .dog-runner__sleep-marks,
+  .dog-runner__tongue { animation: none; }
 }
