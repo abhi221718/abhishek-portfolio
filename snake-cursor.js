@@ -105,7 +105,7 @@
     context.beginPath();
     context.translate(centerX, centerY);
     context.rotate(angle);
-    context.scale(.7, .7);
+    context.scale(.62, .62);
     const headGradient = context.createLinearGradient(-23, -18, 24, 20);
     headGradient.addColorStop(0, "#fff0d6");
     headGradient.addColorStop(.28, "#ffc5a0");
